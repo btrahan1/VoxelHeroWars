@@ -1,0 +1,15 @@
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temp files
+*.log
+*.tmp
+*.bak
+
+# Editor settings
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace

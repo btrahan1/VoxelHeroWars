@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voxel Hero Wars - Strongford Town Square & Dominion Roster</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+</head>
+<body>
+    <div class="game-container">
+        <!-- 3D Viewport Canvas -->
+        <div id="viewportCanvas"></div>
+
+        <!-- ================================================================= -->
+        <!-- TOP DOMINION CURRENCY & PROFILE HUD -->
+        <!-- ================================================================= -->
+        <header class="top-hud-bar">
+            <!-- Profile Info -->
+            <div class="profile-cluster">
+                <div class="avatar-badge">
+                    <span>👑</span>
+                    <span class="vip-badge">VIP 5</span>
+                </div>
+                <div class="profile-text">
+                    <span class="profile-name">Dominion Overlord</span>
+                    <span class="level-tag" id="playerLevelTag">LEVEL 45</span>
+                </div>
+                <button class="btn-settings-cog" id="btnOpenSettings" title="Game Settings & Data Save Management">⚙️</button>
+            </div>
+
+            <!-- Currency Cluster -->
+            <div class="currency-cluster">
+                <div class="currency-pill curr-gold" title="Kingdom Gold">
+                    <span>🪙</span>
+                    <span id="goldVal">142,500</span>
+                </div>
+                <div class="currency-pill curr-gems" title="Emeralds">
+                    <span>💎</span>
+                    <span id="gemsVal">3,450</span>
+                </div>
+                <div class="currency-pill curr-energy" title="Campaign Energy">
+                    <span>⚡</span>
+                    <span id="energyVal">120 / 120</span>
+                </div>
+                <div class="currency-pill curr-tower" title="Ascension Emblems / Tower Coins">
+                    <span>🗼</span>
+                    <span id="towerCoinVal">650</span>
+                </div>
+            </div>
+
+            <!-- Mode Switcher -->
+            <div class="mode-switcher">
+                <button class="btn-mode active" id="btnModeCity" title="Strongford Town Square with congregating heroes">
+                    🏙️ Strongford Square
+                </button>
+                <button class="btn-mode" id="btnModeCampaign" title="Interactive Campaign Map & Chapter Nodes">
+                    🗺️ Campaign Map
+                </button>
+                <button class="btn-mode" id="btnModeInspector" title="3D Hero Studio & Squad Lineup">
+                    🛡️ Hero Showcase
+                </button>
+                <button class="btn-mode" id="btnModeTower" title="Tower of Ascension: Endless Spire Gauntlet with Relic Blessings">
+                    🗼 Tower of Ascension
+                </button>
+                <button class="btn-mode" id="btnModeBestiary" title="3D Voxel Enemy & Boss Bestiary">
+                    👾 Bestiary
+                </button>
+            </div>
+        </header>
+
+        <!-- ================================================================= -->
+        <!-- BOTTOM LANDMARK QUICK-NAV DOCK (Active in City Mode) -->
+        <!-- ================================================================= -->
+        <nav class="landmark-dock" id="landmarkDock">
+            <button class="btn-landmark" data-landmark="atrium">
+                <span>🌌</span> <span>Soul Atrium</span>
+            </button>
+            <button class="btn-landmark" data-landmark="campaign">
+                <span>🌀</span> <span>Campaign Portal</span>
+            </button>
+            <button class="btn-landmark" data-landmark="arena">
+                <span>⚔️</span> <span>PvP Arena</span>
+            </button>
+            <button class="btn-landmark" data-landmark="merchant">
+                <span>🏪</span> <span>Merchant Bazaar</span>
+            </button>
+            <button class="btn-landmark" data-landmark="airship">
+                <span>🎈</span> <span>Airship Dock</span>
+            </button>
+        </nav>
+
+        <!-- ================================================================= -->
+        <!-- HERO PROGRESSION & GEAR SANCTUARY (Hero Showcase Mode) -->
+        <!-- ================================================================= -->
+        <div class="inspector-overlay" id="inspectorOverlay" style="display: none;">
+            
+            <!-- Hero Equipment Rack (All 6 Slots on Left Side) -->
+            <aside class="gear-rack-left" id="gearRackLeft">
+                <div class="gear-rack-header">
+                    <span>🛡️</span>
+                    <span>HERO EQUIPMENT (6 SLOTS)</span>
+                </div>
+                <div class="gear-grid-container" id="gearGridContainer">
+                    <!-- Populated dynamically with all 6 slots -->
+                </div>
+            </aside>
+
+            <!-- Center Bottom Hero Level & Evolution Deck -->
+            <div class="hero-progression-dock">
+                <!-- Level & EXP Controls -->
+                <div class="progression-pill-box">
+                    <div class="progression-header-row">
+                        <span class="hero-level-badge" id="heroLevelBadge">LEVEL 45</span>
+                        <button class="btn-reset-lvl1" id="btnResetLvl1" title="Reset all heroes back to Level 1">🔄 Reset Lv.1</button>
+                        <span class="exp-text" id="heroExpText">1,850 / 3,200 EXP</span>
+                    </div>
+                    <div class="exp-bar-bg">
+                        <div class="exp-bar-fill" id="heroExpFill" style="width: 58%;"></div>
+                    </div>
+                    <div class="potion-buttons-row">
+                        <button class="btn-potion" data-potion="minor" title="+50 Hero EXP">
+                            <span>🧪</span> <span>+50</span> <small id="potCountMinor">(35)</small>
+                        </button>
+                        <button class="btn-potion" data-potion="normal" title="+250 Hero EXP">
+                            <span>🍶</span> <span>+250</span> <small id="potCountNormal">(18)</small>
+                        </button>
+                        <button class="btn-potion" data-potion="super" title="+1,000 Hero EXP">
+                            <span>🍷</span> <span>+1k</span> <small id="potCountSuper">(6)</small>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Star Evolution & Rank Promotion Controls -->
+                <div class="progression-pill-box">
+                    <div class="progression-header-row">
+                        <span class="hero-stars-display" id="heroStarsDisplay">⭐⭐⭐☆☆☆</span>
+                        <span class="soulstones-text" id="heroSoulStonesText">Soul Stones: 34 / 50</span>
+                    </div>
+                    <div class="soulstone-bar-bg">
+                        <div class="soulstone-bar-fill" id="heroSoulStoneFill" style="width: 68%;"></div>
+                    </div>
+                    <div class="evolution-actions-row">
+                        <button class="btn-evolve" id="btnEvolveStar">⭐ EVOLVE STAR</button>
+                        <button class="btn-promote" id="btnPromoteRank">⚡ PROMOTE RANK</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Stats & Lore Sheet (Top Right) -->
+            <aside class="hero-sheet" id="heroSheet">
+                <div class="sheet-header">
+                    <div style="display: flex; gap: 8px; align-items: center;">
+                        <span class="hero-role-pill role-tank" id="sheetRole">Tank</span>
+                        <span class="hero-rank-pill rank-blue" id="sheetRank">Blue</span>
+                    </div>
+                    <h2 class="sheet-name" id="sheetName">Sir Galahorn</h2>
+                    <div class="sheet-title" id="sheetTitle">The Sunforge Paladin</div>
+                    <div class="hero-power-counter" id="sheetPower">⚔️ 4,820 POWER</div>
+                </div>
+
+                <!-- Sheet Tabs: Stats vs Skills -->
+                <div class="sheet-tab-header">
+                    <button class="btn-sheet-tab active" id="tabBtnStats">📊 Attributes</button>
+                    <button class="btn-sheet-tab" id="tabBtnSkills">⚡ Skills</button>
+                </div>
+
+                <!-- Tab 1: Stats Grid -->
+                <div class="sheet-tab-content" id="tabContentStats">
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">HEALTH</span>
+                            <strong class="stat-val" id="statHp">3,450</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">ATTACK</span>
+                            <strong class="stat-val" id="statAtk">180</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">ARMOR</span>
+                            <strong class="stat-val" id="statDef">320</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">MAGIC DEF</span>
+                            <strong class="stat-val" id="statMdef">210</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">POSITION</span>
+                            <strong class="stat-val" id="statPos">Frontline 1</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">SPEED</span>
+                            <strong class="stat-val" id="statSpd">1.05</strong>
+                        </div>
+                    </div>
+
+                    <div class="ultimate-box" style="margin-top: 14px;">
+                        <div class="ultimate-label">
+                            <span>⚡ ULTIMATE ABILITY</span>
+                        </div>
+                        <p class="ultimate-desc" id="sheetUltimate">
+                            Aegis of the Sun: Slams his tower shield down, erecting a radiant golden hexagonal barrier that shields all allies and taunts enemies.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Skills List -->
+                <div class="sheet-tab-content" id="tabContentSkills" style="display: none;">
+                    <div class="skills-list" id="sheetSkillsList">
+                        <!-- Populated dynamically via JS -->
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Action Controls (Floating Bottom-Center) -->
+            <nav class="action-dock">
+                <button class="btn-action active" id="btnAnimIdle">▶️ Idle</button>
+                <button class="btn-action" id="btnAnimWalk">🚶 Walk</button>
+                <button class="btn-action" id="btnAnimAttack">⚔️ Basic Attack</button>
+                <button class="btn-action btn-ultimate-trigger" id="btnAnimUltimate">💥 ULTIMATE SKILL</button>
+                <button class="btn-action" id="btnToggleTeam">🛡️ Squad Lineup</button>
+            </nav>
+
+            <!-- 5-Hero Roster Selector Bar (Bottom Dock) -->
+            <footer class="roster-bar">
+                <div class="hero-card-tab active" data-hero="galahorn">
+                    <div class="card-avatar">🛡️</div>
+                    <div class="card-name">Sir Galahorn</div>
+                    <div class="card-role-label" style="color: #60a5fa;">Tank</div>
+                </div>
+                <div class="hero-card-tab" data-hero="kragmor">
+                    <div class="card-avatar">🪓</div>
+                    <div class="card-name">Kragmor</div>
+                    <div class="card-role-label" style="color: #f87171;">Brawler</div>
+                </div>
+                <div class="hero-card-tab" data-hero="ignis">
+                    <div class="card-avatar">🔥</div>
+                    <div class="card-name">Ignis</div>
+                    <div class="card-role-label" style="color: #fb923c;">Mage DPS</div>
+                </div>
+                <div class="hero-card-tab" data-hero="lyra">
+                    <div class="card-avatar">🏹</div>
+                    <div class="card-name">Lyra</div>
+                    <div class="card-role-label" style="color: #34d399;">Ranger</div>
+                </div>
+                <div class="hero-card-tab" data-hero="aurelia">
+                    <div class="card-avatar">✨</div>
+                    <div class="card-name">Aurelia</div>
+                    <div class="card-role-label" style="color: #c084fc;">Support</div>
+                </div>
+            </footer>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- DOMINION LANDMARK MODALS -->
+        <!-- ================================================================= -->
+
+        <!-- 1. Soul Atrium Modal -->
+        <div class="modal-backdrop" id="modal-atrium" style="display: none;">
+            <div class="landmark-modal">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-icon">🌌</span>
+                        <h3 class="modal-title">THE SOUL ATRIUM</h3>
+                    </div>
+                    <button class="btn-close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="summon-display">
+                        <div class="summon-orb-icon">🔮</div>
+                        <h4 style="color: #38bdf8; font-size: 16px; margin-bottom: 4px;">Celestial Hero Summoning Altar</h4>
+                        <p style="font-size: 12px; color: var(--text-muted); max-width: 360px;">
+                            Harness ancient starlight from the celestial sphere to summon champion soul stones, artifact relics, and mythic equipment!
+                        </p>
+                    </div>
+                    <div class="summon-actions">
+                        <button class="btn-summon btn-summon-free" id="btnSummonFree">
+                            <span>FREE DAILY SUMMON</span>
+                            <small style="opacity: 0.8;">Cooldown: Ready!</small>
+                        </button>
+                        <button class="btn-summon btn-summon-gems" id="btnSummonGems">
+                            <span>10x HERO CHEST SUMMON</span>
+                            <small style="opacity: 0.9;">💎 2,800 Emeralds</small>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Campaign Portal Modal -->
+        <div class="modal-backdrop" id="modal-campaign" style="display: none;">
+            <div class="landmark-modal">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-icon">🌀</span>
+                        <h3 class="modal-title">CAMPAIGN: CHAPTER 1</h3>
+                    </div>
+                    <button class="btn-close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                        The Whispering Woods: March your 5-hero squad through demonic goblin outposts and confront the Crypt Overlord!
+                    </p>
+                    <div class="stage-list">
+                        <div class="stage-card">
+                            <div>
+                                <div class="stage-name">Stage 1-1: Forest Border Patrol</div>
+                                <small style="color: var(--text-muted);">Enemies: 3x Goblin Scouts</small>
+                            </div>
+                            <span class="stage-cost">⚡ -6 Energy</span>
+                        </div>
+                        <div class="stage-card">
+                            <div>
+                                <div class="stage-name">Stage 1-2: Overgrown Ruins</div>
+                                <small style="color: var(--text-muted);">Enemies: 4x Skeleton Warriors</small>
+                            </div>
+                            <span class="stage-cost">⚡ -6 Energy</span>
+                        </div>
+                        <div class="stage-card">
+                            <div>
+                                <div class="stage-name">Stage 1-3: Orc Vanguard Camp</div>
+                                <small style="color: var(--text-muted);">Enemies: 2x Armored Orc Brutes</small>
+                            </div>
+                            <span class="stage-cost">⚡ -6 Energy</span>
+                        </div>
+                        <div class="stage-card" style="border-color: rgba(239, 68, 68, 0.4); background: rgba(239, 68, 68, 0.08);">
+                            <div>
+                                <div class="stage-name" style="color: #f87171;">Stage 1-8: BOSS — Gorgaroth's Sanctum</div>
+                                <small style="color: var(--text-muted);">Boss: Gorgaroth the Corrupted Treant</small>
+                            </div>
+                            <span class="stage-cost" style="color: #f87171;">⚡ -10 Energy</span>
+                        </div>
+                    </div>
+                    <button class="btn-battle-launch" id="btnEnterCampaignMap" style="margin-top: 14px; width: 100%;">
+                        🗺️ OPEN INTERACTIVE CAMPAIGN MAP
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. PvP Arena Modal -->
+        <div class="modal-backdrop" id="modal-arena" style="display: none;">
+            <div class="landmark-modal">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-icon">⚔️</span>
+                        <h3 class="modal-title">GRAND ARENA OF STRONGFORD</h3>
+                    </div>
+                    <button class="btn-close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div style="background: rgba(255,255,255,0.04); padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="font-size: 11px; color: var(--text-muted);">CURRENT ARENA RANK</span>
+                            <div style="font-size: 18px; font-weight: 900; color: #f59e0b;">#142 in Dominion</div>
+                        </div>
+                        <div>
+                            <span style="font-size: 11px; color: var(--text-muted);">DEFENSE POWER</span>
+                            <div style="font-size: 16px; font-weight: 800; color: #38bdf8;">14,310 PWR</div>
+                        </div>
+                    </div>
+                    <h4 style="font-size: 12px; color: var(--text-muted); margin-bottom: 8px;">CHOOSE OPPONENT SQUAD:</h4>
+                    <div class="stage-list">
+                        <div class="stage-card">
+                            <div>
+                                <div class="stage-name">Player: ShadowFang (Rank #138)</div>
+                                <small style="color: var(--text-muted);">Lineup: Galahad, Maya, Keira, Thea, Jorgen</small>
+                            </div>
+                            <strong style="color: #ef4444;">15,100 PWR</strong>
+                        </div>
+                        <div class="stage-card">
+                            <div>
+                                <div class="stage-name">Player: DragonSlayer (Rank #135)</div>
+                                <small style="color: var(--text-muted);">Lineup: Astaroth, K'arkh, Celeste, Faceless, Martha</small>
+                            </div>
+                            <strong style="color: #f59e0b;">14,850 PWR</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Merchant Modal -->
+        <div class="modal-backdrop" id="modal-merchant" style="display: none;">
+            <div class="landmark-modal">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-icon">🏪</span>
+                        <h3 class="modal-title">TOWN BAZAAR &amp; SHOP</h3>
+                    </div>
+                    <button class="btn-close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="shop-grid">
+                        <div class="shop-item-card">
+                            <span class="shop-item-icon">🧪</span>
+                            <div>
+                                <div class="shop-item-name">Large EXP Potion x5</div>
+                                <div class="shop-item-price">🪙 25,000 Gold</div>
+                            </div>
+                        </div>
+                        <div class="shop-item-card">
+                            <span class="shop-item-icon">🛡️</span>
+                            <div>
+                                <div class="shop-item-name">Sir Galahorn Soul x5</div>
+                                <div class="shop-item-price">🪙 50,000 Gold</div>
+                            </div>
+                        </div>
+                        <div class="shop-item-card">
+                            <span class="shop-item-icon">🔮</span>
+                            <div>
+                                <div class="shop-item-name">Arcane Rune Fragment</div>
+                                <div class="shop-item-price">💎 150 Emeralds</div>
+                            </div>
+                        </div>
+                        <div class="shop-item-card">
+                            <span class="shop-item-icon">🪓</span>
+                            <div>
+                                <div class="shop-item-name">Kragmor Greataxe Shard</div>
+                                <div class="shop-item-price">🪙 35,000 Gold</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Airship Modal -->
+        <div class="modal-backdrop" id="modal-airship" style="display: none;">
+            <div class="landmark-modal">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-icon">🎈</span>
+                        <h3 class="modal-title">VALKYRIE AIRSHIP EXPEDITIONS</h3>
+                    </div>
+                    <button class="btn-close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div style="text-align: center; margin-bottom: 16px;">
+                        <span style="font-size: 40px;">🛸</span>
+                        <h4 style="font-size: 15px; font-weight: 800; color: #a855f7; margin-top: 6px;">Expedition to Sky Islands</h4>
+                        <p style="font-size: 12px; color: var(--text-muted); max-width: 400px; margin: 4px auto 0;">
+                            Deploy your heroes on long-distance airship voyages across Dominion to plunder Artifact Chests and Hero Glyphs!
+                        </p>
+                    </div>
+                    <div class="stage-list">
+                        <div class="stage-card">
+                            <div>
+                                <div class="stage-name">Expedition #1: Floating Caldera (4 Hours)</div>
+                                <small style="color: var(--text-muted);">Reward: 150x Valkyrie Favor &amp; Artifact Key</small>
+                            </div>
+                            <span style="color: #38bdf8; font-weight: 800;">READY TO LAUNCH</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ================================================================= -->
+        <!-- CAMPAIGN MAP OVERLAY (Interactive Topological Mission Map) -->
+        <!-- ================================================================= -->
+        <div class="campaign-overlay" id="campaignOverlay" style="display: none;">
+            <!-- Campaign Top Header -->
+            <div class="campaign-header">
+                <div class="campaign-header-left">
+                    <button class="btn-back-town" id="btnCampaignBackTown">
+                        <span>←</span> <span>Town Square</span>
+                    </button>
+                    <div>
+                        <span class="campaign-chapter-badge">CHAPTER 1</span>
+                        <span class="campaign-chapter-title">The Whispering Woods</span>
+                    </div>
+                </div>
+                <div class="campaign-header-right">
+                    <div class="campaign-star-counter">
+                        <span>⭐</span>
+                        <span id="campaign-stars-earned">14 / 24</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Campaign Body (Map + Detail Drawer) -->
+            <div class="campaign-body">
+                <!-- Topological Chapter Map Viewport -->
+                <div class="campaign-map-viewport">
+                    <!-- Background Forest Atmospheric Icons -->
+                    <div class="map-bg-decoration" style="top: 15%; left: 8%; font-size: 32px;">🌲🏕️</div>
+                    <div class="map-bg-decoration" style="top: 55%; left: 28%; font-size: 28px;">🕸️🕷️</div>
+                    <div class="map-bg-decoration" style="top: 25%; left: 45%; font-size: 36px;">🏰</div>
+                    <div class="map-bg-decoration" style="top: 10%; right: 12%; font-size: 42px;">🔥👹</div>
+                    
+                    <!-- Nodes and SVG Trail Container -->
+                    <div id="campaign-map-nodes"></div>
+                </div>
+
+                <!-- Right Stage Briefing Drawer -->
+                <aside class="stage-detail-drawer" id="stage-detail-drawer">
+                    <div class="drawer-header">
+                        <div class="drawer-title-group">
+                            <h3 id="detail-stage-title">Stage 1-6: Defiled Shrine</h3>
+                            <span class="badge-type type-normal" id="detail-stage-type">NORMAL</span>
+                        </div>
+                        <div id="detail-stars-row" style="color: #f59e0b; font-size: 14px;">⭐⭐☆</div>
+                    </div>
+
+                    <!-- 3D Live Mob Preview Viewport -->
+                    <div class="mob-preview-box">
+                        <canvas id="canvas-mob-preview"></canvas>
+                        <div class="preview-mob-tag">
+                            <span id="preview-mob-label"><strong>Goblin Shaman</strong> <small>(Witch Doctor)</small></span>
+                            <span style="color: #38bdf8; font-size: 10px;">3D LIVE PREVIEW</span>
+                        </div>
+                    </div>
+
+                    <!-- Stage Energy & Power Requirements -->
+                    <div class="stage-stat-row">
+                        <div class="stage-stat-card">
+                            <small>ENERGY COST</small>
+                            <strong id="detail-energy-cost" style="color: #38bdf8;">⚡ 6</strong>
+                        </div>
+                        <div class="stage-stat-card">
+                            <small>REC. POWER</small>
+                            <strong id="detail-rec-power" style="color: #f59e0b;">⚔️ 1,820</strong>
+                        </div>
+                    </div>
+
+                    <!-- Enemy Composition -->
+                    <div class="drawer-section-title">ENEMIES (CLICK TO INSPECT)</div>
+                    <div class="mob-lineup-group" id="detail-enemies-list"></div>
+
+                    <!-- Possible Loot Drops -->
+                    <div class="drawer-section-title">POSSIBLE REWARDS</div>
+                    <div class="loot-pills-row" id="detail-loot-list"></div>
+
+                    <!-- Action Buttons -->
+                    <div class="drawer-actions">
+                        <button class="btn-battle-launch" id="btn-stage-battle">
+                            ⚔️ To Battle! <small>(-6 ⚡)</small>
+                        </button>
+                        <button class="btn-auto-raid" id="btn-stage-raid">
+                            ⚡ Auto-Raid x1
+                        </button>
+                    </div>
+                </aside>
+            </div>
+
+            <!-- Bottom Star Milestone Rewards Bar -->
+            <div class="campaign-milestone-bar">
+                <div class="milestones-title">CHAPTER REWARDS:</div>
+                <div class="milestone-boxes-row" id="campaign-milestone-boxes"></div>
+            </div>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- BESTIARY OVERLAY (3D Voxel Mob & Boss Inspector) -->
+        <!-- ================================================================= -->
+        <div class="bestiary-overlay" id="bestiaryOverlay" style="display: none;">
+            <aside class="bestiary-sidebar">
+                <div class="bestiary-title">
+                    <span>👾</span> <span>DOMINION BESTIARY</span>
+                </div>
+                <div id="bestiaryMobTabs" style="display: flex; flex-direction: column; gap: 8px;">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </aside>
+            <main class="bestiary-main">
+                <div id="viewportBestiaryCanvas" style="width: 100%; height: 100%;"></div>
+
+                <div class="bestiary-mob-sheet" id="bestiaryMobSheet">
+                    <div class="sheet-header">
+                        <div class="hero-role-pill role-brawler" id="mobRolePill">Melee</div>
+                        <h2 class="sheet-name" id="mobSheetName">Goblin Slicer</h2>
+                        <div class="sheet-title" id="mobSheetTitle">Forest Skirmisher</div>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-label">HEALTH</span>
+                            <strong class="stat-val" id="mobStatHp">680</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">ATTACK</span>
+                            <strong class="stat-val" id="mobStatAtk">95</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">DEFENSE</span>
+                            <strong class="stat-val" id="mobStatDef">35</strong>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">SPEED</span>
+                            <strong class="stat-val" id="mobStatSpd">1.25</strong>
+                        </div>
+                    </div>
+
+                    <div class="ultimate-box" style="margin-top: 14px;">
+                        <div class="ultimate-label">
+                            <span>📜 LORE &amp; TACTICS</span>
+                        </div>
+                        <p class="ultimate-desc" id="mobSheetLore">
+                            Nimble raiders armed with jagged bone blades, attacking in quick packs from the bushes.
+                        </p>
+                    </div>
+
+                    <!-- Anim buttons for bestiary mob -->
+                    <div style="display: flex; gap: 8px; margin-top: 14px;">
+                        <button class="btn-action active" id="btnMobAnimIdle" style="flex: 1; padding: 6px; font-size: 11px;">▶️ Idle</button>
+                        <button class="btn-action" id="btnMobAnimAttack" style="flex: 1; padding: 6px; font-size: 11px;">⚔️ Attack</button>
+                        <button class="btn-action" id="btnMobAnimSkill" style="flex: 1; padding: 6px; font-size: 11px;">⚡ Skill</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- ================================================================= -->
+        <!-- TOWER OF ASCENSION OVERLAY (Endless Spire Gauntlet) -->
+        <!-- ================================================================= -->
+        <div class="tower-overlay" id="towerOverlay" style="display: none;">
+            <!-- Left Panel: The Celestial Spire Ladder -->
+            <aside class="tower-spire-aside">
+                <div class="tower-spire-header">
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="font-size: 24px;">🗼</span>
+                        <div>
+                            <div class="tower-spire-title">CELESTIAL SPIRE</div>
+                            <small style="color: var(--text-muted); font-size: 11px;">25-Floor Ascension Trial</small>
+                        </div>
+                    </div>
+                    <button class="btn-tower-reset" id="btnTowerResetRun" title="Revives all heroes and restarts run from Floor 1">
+                        🔄 Reset Run
+                    </button>
+                </div>
+                <!-- Scrollable Vertical Spire Floor Nodes -->
+                <div class="tower-spire-ladder" id="towerSpireLadder">
+                    <!-- Populated dynamically via tower.js -->
+                </div>
+            </aside>
+
+            <!-- Right Panel: Floor Briefing, Squad Endurance, Relics & Controls -->
+            <main class="tower-main-panel">
+                <!-- Top Header & Floor Briefing Card -->
+                <div class="tower-floor-briefing-card">
+                    <div class="floor-briefing-header">
+                        <div>
+                            <span class="floor-badge-tag" id="towerFloorBadge">FLOOR 1 / 25</span>
+                            <h2 class="tower-floor-name" id="towerFloorTitle">Floor 1: The Skybound Stair</h2>
+                        </div>
+                        <div class="tower-top-actions">
+                            <button class="btn-tower-vault" id="btnTowerVault">
+                                🏛️ Tower Vault
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tower-briefing-stats">
+                        <div class="tower-stat-box">
+                            <small>RECOMMENDED POWER</small>
+                            <strong id="towerFloorRecPower" style="color: #f59e0b;">⚔️ 1,520 PWR</strong>
+                        </div>
+                        <div class="tower-stat-box">
+                            <small>COINS REWARD</small>
+                            <strong id="towerFloorCoins" style="color: #38bdf8;">+52 🗼</strong>
+                        </div>
+                        <div class="tower-stat-box">
+                            <small>GOLD REWARD</small>
+                            <strong id="towerFloorGold" style="color: #fbbf24;">+1,050 🪙</strong>
+                        </div>
+                    </div>
+
+                    <!-- Floor Enemies Preview -->
+                    <div class="tower-section-label">FLOOR GUARDIANS</div>
+                    <div class="tower-enemies-row" id="towerFloorEnemies">
+                        <!-- Enemy pills -->
+                    </div>
+                </div>
+
+                <!-- Middle Section: Squad Endurance (Persistent HP & Energy Gauges) -->
+                <div class="tower-endurance-card">
+                    <div class="tower-section-label" style="display: flex; justify-content: space-between; align-items: center;">
+                        <span>SQUAD ENDURANCE (HEALTH &amp; ENERGY PERSIST)</span>
+                        <small style="color: #38bdf8; font-weight: 700;">🍷 Elixir of Life Revives Fallen Heroes</small>
+                    </div>
+                    <div class="tower-squad-grid" id="towerSquadEndurance">
+                        <!-- 5 hero gauge cards populated via tower.js -->
+                    </div>
+                </div>
+
+                <!-- Bottom Section: Active Divine Relics -->
+                <div class="tower-relics-card">
+                    <div class="tower-section-label">ACTIVE DIVINE RELIC BLESSINGS (SQUAD BUFFS)</div>
+                    <div class="tower-relics-deck" id="towerActiveRelicsDeck">
+                        <!-- Active relic badges -->
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <div class="tower-footer-actions">
+                    <button class="btn-tower-ascend" id="btnTowerAscend">
+                        ⚔️ ASCEND TO FLOOR 1!
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Relic Choice Modal -->
+        <div class="modal-backdrop" id="modalRelicChoice" style="display: none;">
+            <div class="landmark-modal relic-choice-modal">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-icon">✨</span>
+                        <h3 class="modal-title">CHOOSE A DIVINE RELIC BLESSING</h3>
+                    </div>
+                </div>
+                <div class="modal-body" style="padding-top: 10px;">
+                    <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-bottom: 16px;">
+                        The Celestials have blessed your ascent. Choose one divine relic to empower your heroes for the remainder of this Ascension run:
+                    </p>
+                    <div class="relic-cards-container" id="relicCardsContainer">
+                        <!-- 3 Choice Cards -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tower Vault Shop Modal -->
+        <div class="modal-backdrop" id="modalTowerVault" style="display: none;">
+            <div class="landmark-modal" style="max-width: 580px;">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-icon">🏛️</span>
+                        <h3 class="modal-title">ASCENSION TOWER VAULT</h3>
+                    </div>
+                    <button class="btn-close-modal" id="btnCloseVault">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div style="background: rgba(255,255,255,0.04); padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="font-size: 11px; color: var(--text-muted);">YOUR TOWER COINS</span>
+                            <div style="font-size: 18px; font-weight: 900; color: #38bdf8;" id="vaultCoinBalance">🗼 650 Coins</div>
+                        </div>
+                        <small style="color: var(--text-muted); max-width: 250px; text-align: right;">
+                            Earned by defeating higher floors in the Tower of Ascension.
+                        </small>
+                    </div>
+                    <div class="shop-grid" id="towerVaultGrid">
+                        <!-- Shop items -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ================================================================= -->
+        <!-- BATTLE COMBAT OVERLAY (5v5 Real-Time Auto-Battle Arena) -->
+        <!-- ================================================================= -->
+        <div class="battle-overlay" id="battleOverlay" style="display: none;">
+            <!-- Top Battle HUD -->
+            <div class="battle-header">
+                <div class="battle-header-left">
+                    <span class="battle-wave-badge" id="battleWaveText">WAVE 1/1</span>
+                    <div class="battle-timer-box" id="battleTimerText">1:30</div>
+                </div>
+                <div class="battle-header-right">
+                    <button class="btn-hud-control" id="btnBattlePause">⏸️ Pause</button>
+                    <button class="btn-hud-control" id="btnBattleSpeed">⚡ 1x</button>
+                    <button class="btn-hud-control active-auto" id="btnBattleAuto">🤖 AUTO: ON</button>
+                    <button class="btn-hud-control btn-hud-retreat" id="btnBattleRetreat">🏳️ Retreat</button>
+                </div>
+            </div>
+
+            <!-- 3D Arena & Floating Combat Text Viewport -->
+            <div class="battle-viewport-wrapper">
+                <div id="viewportBattleCanvas"></div>
+                <div id="battleFloatingText"></div>
+            </div>
+
+            <!-- Bottom Hero Battle Deck -->
+            <div class="battle-heroes-deck" id="battleHeroesDeck">
+                <!-- 5 Hero Cards with dynamic HP/Energy & Ultimate glow -->
+            </div>
+
+            <!-- Battle Outcome Modal (Victory / Defeat) -->
+            <div class="battle-outcome-modal" id="battleOutcomeModal" style="display: none;">
+                <div class="outcome-dialog">
+                    <div class="outcome-title" id="outcomeTitle">VICTORY!</div>
+                    <div class="outcome-stars" id="outcomeStarsRow">⭐⭐⭐</div>
+
+                    <!-- DPS & Damage Breakdown Meters -->
+                    <div class="dps-meters-box">
+                        <small style="font-size: 10px; font-weight: 800; color: var(--text-muted); margin-bottom: 4px;">SQUAD DAMAGE BREAKDOWN</small>
+                        <div id="outcomeDpsBars"></div>
+                    </div>
+
+                    <!-- Rewards -->
+                    <div class="outcome-rewards-row">
+                        <div class="outcome-reward-item">🪙 1,500 Gold</div>
+                        <div class="outcome-reward-item">💎 25 Emeralds</div>
+                        <div class="outcome-reward-item">✨ Soul Stones x2</div>
+                    </div>
+
+                    <!-- Actions -->
+                    <div class="outcome-actions-row">
+                        <button class="btn-outcome-action btn-outcome-replay" id="btnOutcomeReplay">🔄 Replay</button>
+                        <button class="btn-outcome-action btn-outcome-next" id="btnOutcomeNext" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #000; font-weight: 900; display: none;">⏩ Next Stage</button>
+                        <button class="btn-outcome-action btn-outcome-return" id="btnOutcomeReturn">🗺️ Campaign Map</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Settings & Data Persistence Modal -->
+        <div class="modal-backdrop" id="modalSettings" style="display: none;">
+            <div class="landmark-modal" style="max-width: 500px;">
+                <div class="modal-header">
+                    <div class="modal-title-group">
+                        <span class="modal-icon">⚙️</span>
+                        <h3 class="modal-title">GAME SETTINGS &amp; SAVE DATA</h3>
+                    </div>
+                    <button class="btn-close-modal" id="btnCloseSettings">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <!-- Save Status Card -->
+                    <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px 16px; border-radius: 10px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">BROWSER LOCALSTORAGE</span>
+                            <div style="font-size: 14px; font-weight: 800; color: #4ade80;" id="saveStatusText">Active &amp; Auto-Saving ✓</div>
+                        </div>
+                        <button class="btn-equip-slot" id="btnForceSave" style="padding: 6px 14px; font-size: 11px;">
+                            💾 Save Now
+                        </button>
+                    </div>
+
+                    <!-- Level 1 Reset Action -->
+                    <div style="background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
+                            <strong style="color: #f87171; font-size: 13px;">RESET HEROES TO LEVEL 1</strong>
+                            <span style="font-size: 10px; font-weight: 800; background: #ef4444; color: #fff; padding: 2px 6px; border-radius: 4px;">FRESH START</span>
+                        </div>
+                        <p style="font-size: 11px; color: var(--text-muted); line-height: 1.4; margin-bottom: 10px;">
+                            Resets all 5 heroes to Level 1, un-equips all gear, resets rank tiers to Grey, and refills starter EXP potions so you can experience leveling up from the beginning.
+                        </p>
+                        <button class="btn-tower-reset" id="btnSettingsResetLvl1" style="width: 100%; padding: 10px; font-size: 12px; font-weight: 900;">
+                            🔄 Reset All Heroes to Level 1
+                        </button>
+                    </div>
+
+                    <!-- JSON Backup -->
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn-outcome-action" id="btnExportSave" style="flex: 1; padding: 8px; font-size: 11px;">
+                            📥 Export Save JSON
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/three.min.js"></script>
+    <script src="js/OrbitControls.js"></script>
+    <script src="js/heroes.js"></script>
+    <script src="js/mobs.js"></script>
+    <script src="js/progression.js"></script>
+    <script src="js/save_system.js"></script>
+    <script src="js/city.js"></script>
+    <script src="js/campaign.js"></script>
+    <script src="js/tower.js"></script>
+    <script src="js/battle.js"></script>
+    <script src="js/game.js"></script>
+</body>
+</html>
