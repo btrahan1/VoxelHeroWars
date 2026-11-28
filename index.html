@@ -482,11 +482,139 @@
             <div class="campaign-body">
                 <!-- Topological Chapter Map Viewport -->
                 <div class="campaign-map-viewport">
-                    <!-- Background Forest Atmospheric Icons -->
-                    <div class="map-bg-decoration" style="top: 15%; left: 8%; font-size: 32px;">🌲🏕️</div>
-                    <div class="map-bg-decoration" style="top: 55%; left: 28%; font-size: 28px;">🕸️🕷️</div>
-                    <div class="map-bg-decoration" style="top: 25%; left: 45%; font-size: 36px;">🏰</div>
-                    <div class="map-bg-decoration" style="top: 10%; right: 12%; font-size: 42px;">🔥👹</div>
+                    <!-- Illustrated Fantasy Map Canvas / Terrain -->
+                    <div class="campaign-terrain-backdrop">
+                        <!-- SVG Winding River, Mountains, and Forest Clearings -->
+                        <svg class="campaign-terrain-svg" viewBox="0 0 1000 700" preserveAspectRatio="none">
+                            <defs>
+                                <radialGradient id="forestGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#15803d" stop-opacity="0.6"/>
+                                    <stop offset="100%" stop-color="#052e16" stop-opacity="0"/>
+                                </radialGradient>
+                                <linearGradient id="riverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0284c7"/>
+                                    <stop offset="40%" stop-color="#38bdf8"/>
+                                    <stop offset="80%" stop-color="#0ea5e9"/>
+                                    <stop offset="100%" stop-color="#0369a1"/>
+                                </linearGradient>
+                                <linearGradient id="volcanoGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#450a0a"/>
+                                    <stop offset="60%" stop-color="#7f1d1d"/>
+                                    <stop offset="100%" stop-color="#ef4444"/>
+                                </linearGradient>
+                                <linearGradient id="lavaGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ef4444"/>
+                                    <stop offset="50%" stop-color="#f97316"/>
+                                    <stop offset="100%" stop-color="#facc15"/>
+                                </linearGradient>
+                                <filter id="waterGlow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                                </filter>
+                                <filter id="fireGlow" x="-30%" y="-30%" width="160%" height="160%">
+                                    <feGaussianBlur stdDeviation="4" result="blur"/>
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                                </filter>
+                            </defs>
+
+                            <!-- Base Forest Glades & Contours -->
+                            <path d="M 0,0 L 1000,0 L 1000,700 L 0,700 Z" fill="#071913"/>
+                            
+                            <!-- Forest Canopy Patches (Emerald/Moss/Pine) -->
+                            <path d="M 0,200 Q 150,120 320,180 T 600,100 T 1000,180 L 1000,700 L 0,700 Z" fill="#0a2a1b" opacity="0.85"/>
+                            <path d="M 0,380 Q 220,300 480,360 T 900,280 L 1000,320 L 1000,700 L 0,700 Z" fill="#0f3d27" opacity="0.9"/>
+                            <path d="M 0,500 Q 280,440 550,520 T 1000,480 L 1000,700 L 0,700 Z" fill="#14532d" opacity="0.95"/>
+                            <circle cx="200" cy="520" r="160" fill="url(#forestGlow)"/>
+                            <circle cx="500" cy="380" r="180" fill="url(#forestGlow)"/>
+
+                            <!-- Volcanic Ridge & Caldera in North-East (Stage 1-8 Lair) -->
+                            <path d="M 720,0 L 1000,0 L 1000,300 L 860,250 Q 780,180 720,0 Z" fill="url(#volcanoGrad)"/>
+                            <path d="M 780,0 Q 820,90 920,120 T 1000,160" stroke="url(#lavaGrad)" stroke-width="5" fill="none" filter="url(#fireGlow)"/>
+                            <path d="M 860,80 Q 880,140 960,190" stroke="url(#lavaGrad)" stroke-width="3" fill="none" filter="url(#fireGlow)"/>
+
+                            <!-- Meandering Silvermist River -->
+                            <path class="animated-river-water" d="M 460,0 C 440,120 540,220 500,340 C 460,460 320,440 280,560 C 240,660 120,680 0,690" 
+                                  stroke="url(#riverGrad)" stroke-width="32" fill="none" stroke-linecap="round" filter="url(#waterGlow)"/>
+                            <!-- Inner River Current Core -->
+                            <path class="animated-river-flow" d="M 460,0 C 440,120 540,220 500,340 C 460,460 320,440 280,560 C 240,660 120,680 0,690" 
+                                  stroke="#bae6fd" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="14 18"/>
+
+                            <!-- Wooden Footbridge Crossing River -->
+                            <g transform="translate(370, 480) rotate(-35)">
+                                <rect x="-18" y="-40" width="36" height="80" rx="4" fill="#78350f" stroke="#451a03" stroke-width="2"/>
+                                <line x1="-16" y1="-30" x2="16" y2="-30" stroke="#b45309" stroke-width="3"/>
+                                <line x1="-16" y1="-10" x2="16" y2="-10" stroke="#b45309" stroke-width="3"/>
+                                <line x1="-16" y1="10" x2="16" y2="10" stroke="#b45309" stroke-width="3"/>
+                                <line x1="-16" y1="30" x2="16" y2="30" stroke="#b45309" stroke-width="3"/>
+                            </g>
+                        </svg>
+
+                        <!-- Stylized Fantasy Illustrated Landmark Badges on Map -->
+                        <div class="map-landmark-cluster landmark-camp" style="bottom: 14%; left: 6%;">
+                            <div class="landmark-card">
+                                <span class="landmark-icon">⛺</span>
+                                <div class="landmark-text">
+                                    <strong>Silverleaf Outpost</strong>
+                                    <small>Alliance Vanguard</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="map-landmark-cluster landmark-grove" style="bottom: 22%; left: 32%;">
+                            <div class="landmark-card">
+                                <span class="landmark-icon">🍄✨</span>
+                                <div class="landmark-text">
+                                    <strong>Fairy Glade</strong>
+                                    <small>Whispering Hollow</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="map-landmark-cluster landmark-cavern" style="bottom: 38%; left: 52%;">
+                            <div class="landmark-card">
+                                <span class="landmark-icon">🕸️🕷️</span>
+                                <div class="landmark-text">
+                                    <strong>Widow's Chasm</strong>
+                                    <small>Venom Caverns</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="map-landmark-cluster landmark-shrine" style="top: 36%; left: 64%;">
+                            <div class="landmark-card">
+                                <span class="landmark-icon">🏛️⚡</span>
+                                <div class="landmark-text">
+                                    <strong>Sunken Temple</strong>
+                                    <small>Defiled Moonwell</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="map-landmark-cluster landmark-boss" style="top: 8%; right: 5%;">
+                            <div class="landmark-card boss-card">
+                                <span class="landmark-icon">🌋👹</span>
+                                <div class="landmark-text">
+                                    <strong style="color: #f87171;">Gorgaroth's Caldera</strong>
+                                    <small style="color: #fca5a5;">Final Boss Lair</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Atmospheric Environmental Effects: Floating Mana Wisps & Godrays -->
+                        <div class="campaign-ambient-effects">
+                            <div class="campaign-godrays"></div>
+                            <div class="firefly firefly-1"></div>
+                            <div class="firefly firefly-2"></div>
+                            <div class="firefly firefly-3"></div>
+                            <div class="firefly firefly-4"></div>
+                            <div class="firefly firefly-5"></div>
+                            <div class="firefly firefly-6"></div>
+                            <div class="firefly firefly-7"></div>
+                            <div class="firefly firefly-8"></div>
+                            <div class="firefly firefly-9"></div>
+                            <div class="firefly firefly-10"></div>
+                        </div>
+                    </div>
                     
                     <!-- Nodes and SVG Trail Container -->
                     <div id="campaign-map-nodes"></div>

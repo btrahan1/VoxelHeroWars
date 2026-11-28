@@ -96,14 +96,33 @@ class CampaignEngine {
         container.innerHTML = "";
 
         // Build SVG Connecting Trail
-        let svgHtml = `<svg class="campaign-path-svg" viewBox="0 0 100 100" preserveAspectRatio="none">`;
+        let svgHtml = `<svg class="campaign-path-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+            <defs>
+                <filter id="glow-gold" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="1.5" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+                <filter id="glow-cyan" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="2.0" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+                <linearGradient id="trailGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#f59e0b" />
+                    <stop offset="50%" stop-color="#38bdf8" />
+                    <stop offset="100%" stop-color="#ef4444" />
+                </linearGradient>
+            </defs>`;
         let pathD = "";
         chapter.stages.forEach((st, idx) => {
             if (idx === 0) pathD += `M ${st.mapPos.x} ${st.mapPos.y}`;
             else pathD += ` L ${st.mapPos.x} ${st.mapPos.y}`;
         });
-        svgHtml += `<path class="campaign-trail-bg" d="${pathD}" />`;
-        svgHtml += `<path class="campaign-trail-active" d="${pathD}" />`;
+        // 1. Wide cobblestone road base
+        svgHtml += `<path class="campaign-road-base" d="${pathD}" />`;
+        // 2. Cobblestone texture dash
+        svgHtml += `<path class="campaign-road-texture" d="${pathD}" />`;
+        // 3. Glowing golden magical runic artery
+        svgHtml += `<path class="campaign-trail-active" d="${pathD}" filter="url(#glow-gold)" />`;
         svgHtml += `</svg>`;
         container.insertAdjacentHTML("beforeend", svgHtml);
 
@@ -118,27 +137,45 @@ class CampaignEngine {
 
             // Icon by type
             let icon = stage.number;
-            if (stage.type === "elite") icon = "💀";
-            else if (stage.type === "miniboss") icon = "🛡️";
-            else if (stage.type === "boss") icon = "👑";
+            let typeLabel = "NORMAL";
+            if (stage.type === "elite") {
+                icon = "⚔️";
+                typeLabel = "ELITE";
+            } else if (stage.type === "miniboss") {
+                icon = "💀";
+                typeLabel = "MINI-BOSS";
+            } else if (stage.type === "boss") {
+                icon = "👑";
+                typeLabel = "FINAL BOSS";
+            }
 
             // Stars representation
             let starsHtml = "";
+            let badgeHtml = "";
             if (stage.status === "cleared") {
                 const s3 = stage.stars >= 3 ? "⭐" : "☆";
                 const s2 = stage.stars >= 2 ? "⭐" : "☆";
                 const s1 = stage.stars >= 1 ? "⭐" : "☆";
                 starsHtml = `<div class="node-stars">${s1}${s2}${s3}</div>`;
+                badgeHtml = `<div class="node-badge-cleared">✓</div>`;
             } else if (stage.status === "unlocked") {
-                starsHtml = `<div class="node-pulse-ring"></div><div class="node-badge-new">NEXT</div>`;
+                starsHtml = `<div class="node-pulse-ring"></div><div class="node-pulse-ring-outer"></div>`;
+                badgeHtml = `<div class="node-badge-new">⚡ READY</div>`;
             } else {
-                starsHtml = `<div class="node-lock-badge">🔒</div>`;
+                badgeHtml = `<div class="node-lock-badge">🔒</div>`;
             }
 
             nodeEl.innerHTML = `
-                <div class="node-icon-core">${icon}</div>
+                <div class="node-aura-glow"></div>
+                <div class="node-icon-core">
+                    <span class="node-icon-symbol">${icon}</span>
+                    ${badgeHtml}
+                </div>
                 ${starsHtml}
-                <div class="node-label">${stage.id}</div>
+                <div class="node-label">
+                    <span class="node-tag">${stage.id}</span>
+                    <span class="node-name-hover">${stage.name}</span>
+                </div>
             `;
 
             nodeEl.addEventListener("click", () => {
@@ -164,6 +201,16 @@ class CampaignEngine {
             const isUnlocked = totalStars >= m.stars;
             let statusClass = "locked";
             let btnText = `${m.stars} ⭐`;
+            let chestIcon = "🪵📦";
+            let chestTitle = "Wood Chest";
+
+            if (m.stars === 14) {
+                chestIcon = "🥈💎";
+                chestTitle = "Silver Chest";
+            } else if (m.stars >= 24) {
+                chestIcon = "👑🎁";
+                chestTitle = "Royal Sunforge Chest";
+            }
 
             if (m.claimed) {
                 statusClass = "claimed";
@@ -176,8 +223,14 @@ class CampaignEngine {
             const box = document.createElement("div");
             box.className = `milestone-box ${statusClass}`;
             box.innerHTML = `
-                <div class="milestone-star">${m.stars} ⭐</div>
-                <div class="milestone-reward">${m.rewards}</div>
+                <div class="milestone-star">
+                    <span style="font-size: 18px;">${chestIcon}</span>
+                    <span>${m.stars} ⭐</span>
+                </div>
+                <div class="milestone-reward" title="${m.rewards}">
+                    <strong style="color: #f1f5f9; display: block; font-size: 11px;">${chestTitle}</strong>
+                    <span>${m.rewards}</span>
+                </div>
                 <button class="btn-claim-milestone" ${m.claimed || !isUnlocked ? "disabled" : ""}>
                     ${btnText}
                 </button>
@@ -230,19 +283,26 @@ class CampaignEngine {
         const enemiesContainer = document.getElementById("detail-enemies-list");
         if (enemiesContainer) {
             enemiesContainer.innerHTML = "";
-            stage.enemies.forEach(e => {
+            stage.enemies.forEach((e, idx) => {
                 const mobDef = window.VoxelMobs.getAllMobDefs().find(m => m.id === e.id);
                 const badge = document.createElement("div");
-                badge.className = "mob-preview-badge";
+                badge.className = `mob-preview-badge ${idx === 0 ? 'active' : ''}`;
                 badge.innerHTML = `
                     <span class="mob-tier-dot tier-${mobDef ? mobDef.tier : 'minion'}"></span>
                     <span class="mob-name">${e.name} <small>Lv.${e.level} x${e.count}</small></span>
                 `;
                 badge.addEventListener("click", () => {
+                    document.querySelectorAll(".mob-preview-badge").forEach(b => b.classList.remove("active"));
+                    badge.classList.add("active");
                     this.loadMobIntoPreview(e.id);
                 });
                 enemiesContainer.appendChild(badge);
             });
+
+            // Automatically load primary enemy into 3D Live Preview
+            if (stage.enemies.length > 0) {
+                this.loadMobIntoPreview(stage.enemies[0].id);
+            }
         }
 
         // Loot drops
@@ -310,37 +370,66 @@ class CampaignEngine {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
 
-        const width = canvas.clientWidth || 240;
-        const height = canvas.clientHeight || 180;
+        const width = (canvas.parentElement && canvas.parentElement.clientWidth) ? canvas.parentElement.clientWidth : 320;
+        const height = (canvas.parentElement && canvas.parentElement.clientHeight) ? canvas.parentElement.clientHeight : 200;
 
         this.previewScene = new THREE.Scene();
         this.previewCamera = new THREE.PerspectiveCamera(40, width / height, 0.1, 50);
         this.previewCamera.position.set(0, 1.3, 3.8);
+        this.previewCamera.lookAt(0, 0.8, 0);
 
         this.previewRenderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
         this.previewRenderer.setSize(width, height);
         this.previewRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
         // Lighting
-        const ambLight = new THREE.AmbientLight(0xffffff, 0.9);
+        const ambLight = new THREE.AmbientLight(0xffffff, 1.2);
         this.previewScene.add(ambLight);
 
-        const dirLight = new THREE.DirectionalLight(0xffedd5, 1.5);
+        const dirLight = new THREE.DirectionalLight(0xffedd5, 1.8);
         dirLight.position.set(3, 5, 4);
         this.previewScene.add(dirLight);
 
-        const fillLight = new THREE.DirectionalLight(0x38bdf8, 0.8);
+        const fillLight = new THREE.DirectionalLight(0x38bdf8, 1.0);
         fillLight.position.set(-3, -1, -2);
         this.previewScene.add(fillLight);
 
-        // Pedestal
-        const pedMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.8 });
-        const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.4, 0.2, 24), pedMat);
+        // Radiant Arcane Dais Pedestal
+        const pedMat = new THREE.MeshStandardMaterial({ 
+            color: 0x1e293b, 
+            roughness: 0.3,
+            metalness: 0.8
+        });
+        const ped = new THREE.Mesh(new THREE.CylinderGeometry(1.25, 1.45, 0.2, 32), pedMat);
         ped.position.y = -0.1;
         this.previewScene.add(ped);
 
+        // Golden Emissive Runic Rim
+        const rimMat = new THREE.MeshStandardMaterial({ 
+            color: 0xf59e0b, 
+            roughness: 0.2,
+            metalness: 0.9,
+            emissive: 0xd97706,
+            emissiveIntensity: 0.4
+        });
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(1.3, 0.05, 12, 32), rimMat);
+        rim.rotation.x = Math.PI / 2;
+        rim.position.y = 0;
+        this.previewScene.add(rim);
+
+        // Pedestal Upward Point Light
+        const glowLight = new THREE.PointLight(0x38bdf8, 2.0, 4);
+        glowLight.position.set(0, 0.3, 0);
+        this.previewScene.add(glowLight);
+
         this.previewRunning = true;
         this.animatePreview();
+
+        // Load currently selected stage's primary enemy into preview
+        const stage = this.getStage(this.selectedStageId);
+        if (stage && stage.enemies && stage.enemies.length > 0) {
+            this.loadMobIntoPreview(stage.enemies[0].id);
+        }
     }
 
     loadMobIntoPreview(mobId) {
