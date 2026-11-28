@@ -488,6 +488,7 @@ class VoxelHeroWarsGame {
             if (h.mesh.parent) h.mesh.parent.remove(h.mesh);
             h.resetPose();
             h.mesh.position.set(0, 0, 0);
+            h.mesh.rotation.set(0, 0, 0);
         });
 
         const activeHero = this.heroes[heroKey];
@@ -1102,7 +1103,19 @@ class VoxelHeroWarsGame {
     }
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    if (window.DataLoader) {
+        await DataLoader.loadAll();
+    }
+    if (window.HeroProgression && window.HeroProgression.initFromData) {
+        window.HeroProgression.initFromData();
+    }
+    if (window.Campaign && window.Campaign.initFromData) {
+        window.Campaign.initFromData();
+    }
+    if (window.Tower && window.Tower.initFromData) {
+        window.Tower.initFromData();
+    }
     window.game = new VoxelHeroWarsGame();
     if (window.SaveManager) {
         window.SaveManager.init();

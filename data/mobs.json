@@ -1,0 +1,1751 @@
+{
+  "goblin_slicer": {
+    "id": "goblin_slicer",
+    "name": "Goblin Slicer",
+    "title": "Forest Skirmisher",
+    "role": "Melee",
+    "tier": "minion",
+    "colorTheme": "#22c55e",
+    "baseTorsoY": 0.75,
+    "stats": {
+      "hp": 680,
+      "maxHp": 680,
+      "atk": 95,
+      "def": 35,
+      "speed": 1.25,
+      "power": 180
+    },
+    "lore": "Agile scoundrels lurking in the Whispering Woods, striking unwary travelers from the shadows with twin carved bone daggers.",
+    "model": {
+      "materials": {
+        "skin": {
+          "color": "#4ade80",
+          "roughness": 0.8
+        },
+        "cloth": {
+          "color": "#78350f",
+          "roughness": 0.9
+        },
+        "leather": {
+          "color": "#b45309",
+          "roughness": 0.7
+        },
+        "bone": {
+          "color": "#fef08a",
+          "roughness": 0.5
+        },
+        "eye": {
+          "type": "basic",
+          "color": "#facc15"
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            0.75,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.5,
+                0.55,
+                0.35
+              ],
+              "mat": "skin",
+              "shadow": true
+            },
+            {
+              "size": [
+                0.54,
+                0.35,
+                0.38
+              ],
+              "mat": "cloth",
+              "pos": [
+                0,
+                -0.15,
+                0
+              ],
+              "shadow": true
+            },
+            {
+              "size": [
+                0.56,
+                0.1,
+                0.4
+              ],
+              "mat": "leather",
+              "pos": [
+                0,
+                -0.05,
+                0
+              ]
+            },
+            {
+              "id": "headGroup",
+              "pos": [
+                0,
+                0.42,
+                0.12
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.44,
+                    0.4,
+                    0.4
+                  ],
+                  "mat": "skin",
+                  "shadow": true
+                },
+                {
+                  "size": [
+                    0.26,
+                    0.12,
+                    0.08
+                  ],
+                  "mat": "skin",
+                  "pos": [
+                    -0.32,
+                    0.05,
+                    -0.04
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    0.35
+                  ]
+                },
+                {
+                  "size": [
+                    0.26,
+                    0.12,
+                    0.08
+                  ],
+                  "mat": "skin",
+                  "pos": [
+                    0.32,
+                    0.05,
+                    -0.04
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -0.35
+                  ]
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.08,
+                    0.04
+                  ],
+                  "mat": "eye",
+                  "pos": [
+                    -0.12,
+                    0.04,
+                    0.21
+                  ]
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.08,
+                    0.04
+                  ],
+                  "mat": "eye",
+                  "pos": [
+                    0.12,
+                    0.04,
+                    0.21
+                  ]
+                },
+                {
+                  "size": [
+                    0.06,
+                    0.1,
+                    0.04
+                  ],
+                  "mat": "bone",
+                  "pos": [
+                    0.08,
+                    -0.14,
+                    0.21
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leftArm",
+              "pos": [
+                -0.36,
+                0.18,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.18,
+                    0.5,
+                    0.18
+                  ],
+                  "mat": "skin",
+                  "pos": [
+                    0,
+                    -0.22,
+                    0
+                  ],
+                  "shadow": true
+                },
+                {
+                  "size": [
+                    0.08,
+                    0.45,
+                    0.12
+                  ],
+                  "mat": "bone",
+                  "pos": [
+                    0,
+                    -0.42,
+                    0.15
+                  ],
+                  "rot": [
+                    0.785398,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rightArm",
+              "pos": [
+                0.36,
+                0.18,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.18,
+                    0.5,
+                    0.18
+                  ],
+                  "mat": "skin",
+                  "pos": [
+                    0,
+                    -0.22,
+                    0
+                  ],
+                  "shadow": true
+                },
+                {
+                  "size": [
+                    0.08,
+                    0.45,
+                    0.12
+                  ],
+                  "mat": "bone",
+                  "pos": [
+                    0,
+                    -0.42,
+                    0.15
+                  ],
+                  "rot": [
+                    0.785398,
+                    0,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leftLeg",
+          "pos": [
+            -0.16,
+            0.45,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.2,
+                0.45,
+                0.22
+              ],
+              "mat": "cloth",
+              "pos": [
+                0,
+                -0.22,
+                0
+              ],
+              "shadow": true
+            }
+          ]
+        },
+        {
+          "id": "rightLeg",
+          "pos": [
+            0.16,
+            0.45,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.2,
+                0.45,
+                0.22
+              ],
+              "mat": "cloth",
+              "pos": [
+                0,
+                -0.22,
+                0
+              ],
+              "shadow": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "goblin_shaman": {
+    "id": "goblin_shaman",
+    "name": "Goblin Shaman",
+    "title": "Witch Doctor",
+    "role": "Caster",
+    "tier": "minion",
+    "colorTheme": "#a855f7",
+    "baseTorsoY": 0.78,
+    "stats": {
+      "hp": 540,
+      "maxHp": 540,
+      "atk": 130,
+      "def": 25,
+      "speed": 0.95,
+      "power": 195
+    },
+    "lore": "Corrupted witch doctors chanting foul hexes, channeling dark forest curses and healing their frontline kin with ritualistic soul brew.",
+    "model": {
+      "materials": {
+        "skin": {
+          "color": "#22c55e",
+          "roughness": 0.8
+        },
+        "robe": {
+          "color": "#581c87",
+          "roughness": 0.85
+        },
+        "wood": {
+          "color": "#451a03",
+          "roughness": 0.9
+        },
+        "skull": {
+          "color": "#fef08a",
+          "roughness": 0.5
+        },
+        "feather": {
+          "type": "basic",
+          "color": "#06b6d4"
+        },
+        "eyeCavity": {
+          "type": "basic",
+          "color": "#a855f7"
+        },
+        "crystalOrb": {
+          "color": "#fef08a",
+          "emissive": "#f59e0b",
+          "emissiveIntensity": 2.5,
+          "roughness": 0.1
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            0.78,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.52,
+                0.65,
+                0.38
+              ],
+              "mat": "robe",
+              "shadow": true
+            },
+            {
+              "id": "headGroup",
+              "pos": [
+                0,
+                0.48,
+                0.05
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.48,
+                    0.44,
+                    0.44
+                  ],
+                  "mat": "skull",
+                  "shadow": true
+                },
+                {
+                  "size": [
+                    0.12,
+                    0.1,
+                    0.04
+                  ],
+                  "mat": "eyeCavity",
+                  "pos": [
+                    -0.13,
+                    0.05,
+                    0.23
+                  ]
+                },
+                {
+                  "size": [
+                    0.12,
+                    0.1,
+                    0.04
+                  ],
+                  "mat": "eyeCavity",
+                  "pos": [
+                    0.13,
+                    0.05,
+                    0.23
+                  ]
+                },
+                {
+                  "size": [
+                    0.08,
+                    0.3,
+                    0.04
+                  ],
+                  "mat": "feather",
+                  "pos": [
+                    0,
+                    0.35,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leftArm",
+              "pos": [
+                -0.35,
+                0.18,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.18,
+                    0.45,
+                    0.18
+                  ],
+                  "mat": "robe",
+                  "pos": [
+                    0,
+                    -0.2,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rightArm",
+              "pos": [
+                0.35,
+                0.18,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.18,
+                    0.45,
+                    0.18
+                  ],
+                  "mat": "robe",
+                  "pos": [
+                    0,
+                    -0.2,
+                    0
+                  ]
+                },
+                {
+                  "type": "cylinder",
+                  "size": [
+                    0.04,
+                    0.05,
+                    1.4,
+                    8
+                  ],
+                  "mat": "wood",
+                  "pos": [
+                    0.08,
+                    0.1,
+                    0.2
+                  ]
+                },
+                {
+                  "id": "staffOrb",
+                  "type": "sphere",
+                  "size": [
+                    0.14,
+                    16,
+                    16
+                  ],
+                  "mat": "crystalOrb",
+                  "pos": [
+                    0.08,
+                    0.85,
+                    0.2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leftLeg",
+          "pos": [
+            -0.15,
+            0.4,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.18,
+                0.4,
+                0.2
+              ],
+              "mat": "wood"
+            }
+          ]
+        },
+        {
+          "id": "rightLeg",
+          "pos": [
+            0.15,
+            0.4,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.18,
+                0.4,
+                0.2
+              ],
+              "mat": "wood"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "venom_arachnid": {
+    "id": "venom_arachnid",
+    "name": "Venom Arachnid",
+    "title": "Brood Stalker",
+    "role": "Beast",
+    "tier": "minion",
+    "colorTheme": "#10b981",
+    "baseTorsoY": 0.45,
+    "isBeast": true,
+    "stats": {
+      "hp": 880,
+      "maxHp": 880,
+      "atk": 110,
+      "def": 50,
+      "speed": 1.05,
+      "power": 220
+    },
+    "lore": "Brood hunters dwelling in spider caverns, weaving acidic silk and delivering crippling neurotoxins with their glowing mandibles.",
+    "model": {
+      "materials": {
+        "shell": {
+          "color": "#09090b",
+          "roughness": 0.6
+        },
+        "toxin": {
+          "color": "#10b981",
+          "emissive": "#059669",
+          "emissiveIntensity": 1.5,
+          "roughness": 0.2
+        },
+        "eyes": {
+          "type": "basic",
+          "color": "#34d399"
+        },
+        "leg": {
+          "color": "#18181b",
+          "roughness": 0.7
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            0.45,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.55,
+                0.35,
+                0.5
+              ],
+              "mat": "shell",
+              "pos": [
+                0,
+                0,
+                0.2
+              ],
+              "shadow": true
+            },
+            {
+              "size": [
+                0.06,
+                0.06,
+                0.04
+              ],
+              "mat": "eyes",
+              "pos": [
+                -0.12,
+                0.08,
+                0.46
+              ]
+            },
+            {
+              "size": [
+                0.06,
+                0.06,
+                0.04
+              ],
+              "mat": "eyes",
+              "pos": [
+                0.12,
+                0.08,
+                0.46
+              ]
+            },
+            {
+              "size": [
+                0.06,
+                0.06,
+                0.04
+              ],
+              "mat": "eyes",
+              "pos": [
+                -0.05,
+                0.14,
+                0.46
+              ]
+            },
+            {
+              "size": [
+                0.06,
+                0.06,
+                0.04
+              ],
+              "mat": "eyes",
+              "pos": [
+                0.05,
+                0.14,
+                0.46
+              ]
+            },
+            {
+              "size": [
+                0.08,
+                0.16,
+                0.1
+              ],
+              "mat": "toxin",
+              "pos": [
+                -0.14,
+                -0.15,
+                0.45
+              ]
+            },
+            {
+              "size": [
+                0.08,
+                0.16,
+                0.1
+              ],
+              "mat": "toxin",
+              "pos": [
+                0.14,
+                -0.15,
+                0.45
+              ]
+            },
+            {
+              "size": [
+                0.75,
+                0.55,
+                0.8
+              ],
+              "mat": "shell",
+              "pos": [
+                0,
+                0.1,
+                -0.45
+              ],
+              "shadow": true
+            },
+            {
+              "size": [
+                0.65,
+                0.57,
+                0.15
+              ],
+              "mat": "toxin",
+              "pos": [
+                0,
+                0.1,
+                -0.45
+              ]
+            },
+            {
+              "arrayId": "spiderLegGroups",
+              "metadata": {
+                "side": -1,
+                "phase": 0
+              },
+              "pos": [
+                -0.35,
+                0,
+                0.2
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.5,
+                    0.1,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    -0.25,
+                    0.15,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    0.4
+                  ]
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.5,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    -0.5,
+                    -0.1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "arrayId": "spiderLegGroups",
+              "metadata": {
+                "side": -1,
+                "phase": 0.8
+              },
+              "pos": [
+                -0.35,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.5,
+                    0.1,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    -0.25,
+                    0.15,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    0.4
+                  ]
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.5,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    -0.5,
+                    -0.1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "arrayId": "spiderLegGroups",
+              "metadata": {
+                "side": -1,
+                "phase": 1.6
+              },
+              "pos": [
+                -0.35,
+                0,
+                -0.2
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.5,
+                    0.1,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    -0.25,
+                    0.15,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    0.4
+                  ]
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.5,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    -0.5,
+                    -0.1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "arrayId": "spiderLegGroups",
+              "metadata": {
+                "side": 1,
+                "phase": 3.14159
+              },
+              "pos": [
+                0.35,
+                0,
+                0.2
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.5,
+                    0.1,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    0.25,
+                    0.15,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -0.4
+                  ]
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.5,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    0.5,
+                    -0.1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "arrayId": "spiderLegGroups",
+              "metadata": {
+                "side": 1,
+                "phase": 3.94159
+              },
+              "pos": [
+                0.35,
+                0,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.5,
+                    0.1,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    0.25,
+                    0.15,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -0.4
+                  ]
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.5,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    0.5,
+                    -0.1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "arrayId": "spiderLegGroups",
+              "metadata": {
+                "side": 1,
+                "phase": 4.74159
+              },
+              "pos": [
+                0.35,
+                0,
+                -0.2
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.5,
+                    0.1,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    0.25,
+                    0.15,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -0.4
+                  ]
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.5,
+                    0.1
+                  ],
+                  "mat": "leg",
+                  "pos": [
+                    0.5,
+                    -0.1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "orc_bonecrusher": {
+    "id": "orc_bonecrusher",
+    "name": "Orc Bonecrusher",
+    "title": "Warlord Vanguard",
+    "role": "Vanguard",
+    "tier": "elite",
+    "colorTheme": "#ef4444",
+    "baseTorsoY": 1.05,
+    "stats": {
+      "hp": 2100,
+      "maxHp": 2100,
+      "atk": 180,
+      "def": 90,
+      "speed": 0.85,
+      "power": 420
+    },
+    "lore": "Armored vanguard commanders who smash enemy shields into splinters with colossal spiked iron clubs.",
+    "model": {
+      "materials": {
+        "skin": {
+          "color": "#3f6212",
+          "roughness": 0.85
+        },
+        "iron": {
+          "color": "#334155",
+          "metalness": 0.8,
+          "roughness": 0.3
+        },
+        "spikes": {
+          "color": "#94a3b8",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        "leather": {
+          "color": "#451a03",
+          "roughness": 0.9
+        },
+        "bone": {
+          "color": "#fef08a",
+          "roughness": 0.5
+        },
+        "eyes": {
+          "type": "basic",
+          "color": "#ef4444"
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            1.05,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.9,
+                0.8,
+                0.55
+              ],
+              "mat": "skin",
+              "shadow": true
+            },
+            {
+              "size": [
+                0.94,
+                0.15,
+                0.57
+              ],
+              "mat": "iron",
+              "pos": [
+                0,
+                0.15,
+                0
+              ]
+            },
+            {
+              "size": [
+                0.4,
+                0.35,
+                0.4
+              ],
+              "mat": "iron",
+              "pos": [
+                0.55,
+                0.45,
+                0
+              ]
+            },
+            {
+              "size": [
+                0.1,
+                0.25,
+                0.1
+              ],
+              "mat": "spikes",
+              "pos": [
+                0.55,
+                0.7,
+                0
+              ]
+            },
+            {
+              "id": "headGroup",
+              "pos": [
+                0,
+                0.65,
+                0.08
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.55,
+                    0.5,
+                    0.5
+                  ],
+                  "mat": "skin",
+                  "shadow": true
+                },
+                {
+                  "size": [
+                    0.58,
+                    0.22,
+                    0.54
+                  ],
+                  "mat": "iron",
+                  "pos": [
+                    0,
+                    0.2,
+                    0
+                  ]
+                },
+                {
+                  "size": [
+                    0.12,
+                    0.35,
+                    0.12
+                  ],
+                  "mat": "spikes",
+                  "pos": [
+                    -0.35,
+                    0.32,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -0.5
+                  ]
+                },
+                {
+                  "size": [
+                    0.12,
+                    0.35,
+                    0.12
+                  ],
+                  "mat": "spikes",
+                  "pos": [
+                    0.35,
+                    0.32,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    0.5
+                  ]
+                },
+                {
+                  "size": [
+                    0.12,
+                    0.08,
+                    0.04
+                  ],
+                  "mat": "eyes",
+                  "pos": [
+                    -0.16,
+                    0.05,
+                    0.26
+                  ]
+                },
+                {
+                  "size": [
+                    0.12,
+                    0.08,
+                    0.04
+                  ],
+                  "mat": "eyes",
+                  "pos": [
+                    0.16,
+                    0.05,
+                    0.26
+                  ]
+                },
+                {
+                  "size": [
+                    0.08,
+                    0.16,
+                    0.06
+                  ],
+                  "mat": "bone",
+                  "pos": [
+                    -0.16,
+                    -0.16,
+                    0.26
+                  ]
+                },
+                {
+                  "size": [
+                    0.08,
+                    0.16,
+                    0.06
+                  ],
+                  "mat": "bone",
+                  "pos": [
+                    0.16,
+                    -0.16,
+                    0.26
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leftArm",
+              "pos": [
+                -0.55,
+                0.3,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.3,
+                    0.7,
+                    0.3
+                  ],
+                  "mat": "skin",
+                  "pos": [
+                    0,
+                    -0.3,
+                    0
+                  ],
+                  "shadow": true
+                }
+              ]
+            },
+            {
+              "id": "rightArm",
+              "pos": [
+                0.55,
+                0.3,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.3,
+                    0.7,
+                    0.3
+                  ],
+                  "mat": "skin",
+                  "pos": [
+                    0,
+                    -0.3,
+                    0
+                  ],
+                  "shadow": true
+                },
+                {
+                  "type": "group",
+                  "pos": [
+                    0,
+                    -0.2,
+                    0.3
+                  ],
+                  "rot": [
+                    1.047197,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "cylinder",
+                      "size": [
+                        0.06,
+                        0.07,
+                        1.2,
+                        8
+                      ],
+                      "mat": "leather"
+                    },
+                    {
+                      "size": [
+                        0.35,
+                        0.55,
+                        0.35
+                      ],
+                      "mat": "iron",
+                      "pos": [
+                        0,
+                        0.4,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.1,
+                        0.1,
+                        0.25
+                      ],
+                      "mat": "spikes",
+                      "pos": [
+                        0,
+                        0.4,
+                        0
+                      ],
+                      "rot": [
+                        0,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.1,
+                        0.1,
+                        0.25
+                      ],
+                      "mat": "spikes",
+                      "pos": [
+                        0,
+                        0.4,
+                        0
+                      ],
+                      "rot": [
+                        0,
+                        1.570796,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.1,
+                        0.1,
+                        0.25
+                      ],
+                      "mat": "spikes",
+                      "pos": [
+                        0,
+                        0.4,
+                        0
+                      ],
+                      "rot": [
+                        0,
+                        3.14159,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.1,
+                        0.1,
+                        0.25
+                      ],
+                      "mat": "spikes",
+                      "pos": [
+                        0,
+                        0.4,
+                        0
+                      ],
+                      "rot": [
+                        0,
+                        4.712389,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leftLeg",
+          "pos": [
+            -0.25,
+            0.65,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.32,
+                0.65,
+                0.34
+              ],
+              "mat": "skin",
+              "pos": [
+                0,
+                -0.32,
+                0
+              ],
+              "shadow": true
+            }
+          ]
+        },
+        {
+          "id": "rightLeg",
+          "pos": [
+            0.25,
+            0.65,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.32,
+                0.65,
+                0.34
+              ],
+              "mat": "skin",
+              "pos": [
+                0,
+                -0.32,
+                0
+              ],
+              "shadow": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "gorgaroth_boss": {
+    "id": "gorgaroth_boss",
+    "name": "Gorgaroth",
+    "title": "The Corrupted Ancient",
+    "role": "Boss",
+    "tier": "boss",
+    "colorTheme": "#dc2626",
+    "baseTorsoY": 1.9,
+    "stats": {
+      "hp": 7500,
+      "maxHp": 7500,
+      "atk": 320,
+      "def": 140,
+      "speed": 0.7,
+      "power": 850
+    },
+    "lore": "The guardian of the primeval woods, warped by demonic subterranean veins into a towering engine of root and brimstone destruction.",
+    "model": {
+      "materials": {
+        "bark": {
+          "color": "#271910",
+          "roughness": 0.95
+        },
+        "moss": {
+          "color": "#166534",
+          "roughness": 0.9
+        },
+        "lava": {
+          "color": "#ef4444",
+          "emissive": "#dc2626",
+          "emissiveIntensity": 2.4,
+          "roughness": 0.1
+        },
+        "stone": {
+          "color": "#475569",
+          "roughness": 0.8
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            1.9,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                1.6,
+                1.8,
+                1.1
+              ],
+              "mat": "bark",
+              "shadow": true
+            },
+            {
+              "id": "heartOrb",
+              "type": "sphere",
+              "size": [
+                0.38,
+                24,
+                24
+              ],
+              "mat": "lava",
+              "pos": [
+                0,
+                0.15,
+                0.35
+              ]
+            },
+            {
+              "type": "pointLight",
+              "color": "#ef4444",
+              "intensity": 2.5,
+              "distance": 6,
+              "pos": [
+                0,
+                0.15,
+                0.5
+              ]
+            },
+            {
+              "size": [
+                0.65,
+                0.4,
+                0.8
+              ],
+              "mat": "moss",
+              "pos": [
+                -0.9,
+                0.9,
+                0
+              ]
+            },
+            {
+              "size": [
+                0.65,
+                0.4,
+                0.8
+              ],
+              "mat": "moss",
+              "pos": [
+                0.9,
+                0.9,
+                0
+              ]
+            },
+            {
+              "id": "headGroup",
+              "pos": [
+                0,
+                1.25,
+                0.2
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.95,
+                    0.85,
+                    0.85
+                  ],
+                  "mat": "bark",
+                  "shadow": true
+                },
+                {
+                  "size": [
+                    0.2,
+                    0.9,
+                    0.2
+                  ],
+                  "mat": "bark",
+                  "pos": [
+                    -0.55,
+                    0.7,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -0.4
+                  ]
+                },
+                {
+                  "size": [
+                    0.2,
+                    0.9,
+                    0.2
+                  ],
+                  "mat": "bark",
+                  "pos": [
+                    0.55,
+                    0.7,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    0.4
+                  ]
+                },
+                {
+                  "size": [
+                    0.25,
+                    0.08,
+                    0.05
+                  ],
+                  "mat": "lava",
+                  "pos": [
+                    -0.25,
+                    0.08,
+                    0.44
+                  ]
+                },
+                {
+                  "size": [
+                    0.25,
+                    0.08,
+                    0.05
+                  ],
+                  "mat": "lava",
+                  "pos": [
+                    0.25,
+                    0.08,
+                    0.44
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leftArm",
+              "pos": [
+                -1.05,
+                0.65,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.5,
+                    0.9,
+                    0.5
+                  ],
+                  "mat": "bark",
+                  "pos": [
+                    0,
+                    -0.45,
+                    0
+                  ]
+                },
+                {
+                  "size": [
+                    0.65,
+                    0.65,
+                    0.65
+                  ],
+                  "mat": "stone",
+                  "pos": [
+                    0,
+                    -1.1,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rightArm",
+              "pos": [
+                1.05,
+                0.65,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.5,
+                    0.9,
+                    0.5
+                  ],
+                  "mat": "bark",
+                  "pos": [
+                    0,
+                    -0.45,
+                    0
+                  ]
+                },
+                {
+                  "size": [
+                    0.65,
+                    0.65,
+                    0.65
+                  ],
+                  "mat": "stone",
+                  "pos": [
+                    0,
+                    -1.1,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leftLeg",
+          "pos": [
+            -0.48,
+            1.1,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.55,
+                1.1,
+                0.6
+              ],
+              "mat": "bark",
+              "pos": [
+                0,
+                -0.55,
+                0
+              ],
+              "shadow": true
+            }
+          ]
+        },
+        {
+          "id": "rightLeg",
+          "pos": [
+            0.48,
+            1.1,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.55,
+                1.1,
+                0.6
+              ],
+              "mat": "bark",
+              "pos": [
+                0,
+                -0.55,
+                0
+              ],
+              "shadow": true
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

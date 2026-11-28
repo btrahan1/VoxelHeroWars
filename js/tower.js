@@ -40,31 +40,26 @@ class TowerOfAscension {
             }
         ];
 
-        // Pool of Roguelike Divine Relics
-        this.relicPool = [
-            { id: "titans_edge",      name: "Titan's Sharp Edge",   icon: "⚔️", tier: "rare",      desc: "+25% Squad Physical & Magic Attack.",              effect: "stat_atk",      value: 0.25 },
-            { id: "aegis_grace",      name: "Celestial Bulwark",    icon: "🛡️", tier: "rare",      desc: "+30% Squad Armor and Magic Resist.",              effect: "stat_def",      value: 0.30 },
-            { id: "arcane_well",      name: "Arcane Wellspring",    icon: "🔮", tier: "legendary", desc: "Heroes start every floor with +35 Energy.",       effect: "start_energy",  value: 35 },
-            { id: "swift_wind",       name: "Windrunner's Zephyr",  icon: "🍃", tier: "rare",      desc: "+20% Attack Speed for all squad members.",        effect: "stat_speed",    value: 0.20 },
-            { id: "vampiric_crest",   name: "Bloodfang Leech",      icon: "🩸", tier: "legendary", desc: "Basic attacks leech 18% damage dealt as HP.",     effect: "lifesteal",     value: 0.18 },
-            { id: "phoenix_down",     name: "Phoenix Feather",      icon: "🪶", tier: "legendary", desc: "Once per run, revive the first fallen hero to 50% HP.", effect: "auto_revive", value: 0.50 },
-            { id: "critical_eye",     name: "Celestial Eye",        icon: "👁️", tier: "rare",      desc: "+20% Critical Strike Chance across all heroes.",    effect: "crit_rate",     value: 0.20 },
-            { id: "divine_protection",name: "Divine Aegis Barrier", icon: "✨", tier: "epic",       desc: "Start each floor with a 15% Max HP damage shield.", effect: "start_shield",  value: 0.15 }
-        ];
+        // Relics, Vault & Floors initialized from data/tower.json
+        this.relicPool = [];
+        this.vaultShop = [];
+        this.floors = [];
+        this.initFromData();
+    }
 
-        // Tower Vault Items
-        this.vaultShop = [
-            { id: "elixir_life",       name: "Elixir of Life",          icon: "🍷", cost: 200, desc: "Instantly revives 1 fallen hero to 100% HP." },
-            { id: "stones_galahorn",   name: "10x Galahorn Soul Stones",icon: "🛡️", cost: 350, desc: "Used to evolve Sir Galahorn's Star tier." },
-            { id: "stones_kragmor",    name: "10x Kragmor Soul Stones", icon: "🪓", cost: 350, desc: "Used to evolve Kragmor the Ironhide." },
-            { id: "stones_ignis",      name: "10x Ignis Soul Stones",   icon: "🔥", cost: 350, desc: "Used to evolve Ignis the Cinder Weaver." },
-            { id: "stones_lyra",       name: "10x Lyra Soul Stones",    icon: "🏹", cost: 350, desc: "Used to evolve Lyra Swiftwind." },
-            { id: "stones_aurelia",    name: "10x Aurelia Soul Stones", icon: "✨", cost: 350, desc: "Used to evolve Aurelia the Star Seer." },
-            { id: "bundle_super_exp",  name: "5x Super EXP Potions",   icon: "🧪", cost: 150, desc: "Grants +5,000 Hero Experience." }
-        ];
-
-        // Initialize 25 Spire Floors
-        this.floors = this.generateFloors(25);
+    initFromData() {
+        const towerData = DataLoader.getTower();
+        if (towerData) {
+            if (towerData.relicPool) this.relicPool = JSON.parse(JSON.stringify(towerData.relicPool));
+            if (towerData.vaultShop) this.vaultShop = JSON.parse(JSON.stringify(towerData.vaultShop));
+            if (towerData.floors && towerData.floors.length > 0) {
+                this.floors = JSON.parse(JSON.stringify(towerData.floors));
+            } else {
+                this.floors = this.generateFloors(25);
+            }
+        } else {
+            this.floors = this.generateFloors(25);
+        }
     }
 
     // =========================================================================

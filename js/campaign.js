@@ -13,198 +13,25 @@ class CampaignEngine {
     constructor() {
         this.currentChapter = 1;
         this.selectedStageId = "1-6"; // Active unlocked stage
-        this.chapters = [
-            {
-                id: 1,
-                name: "The Whispering Woods",
-                description: "Venture deep into the ancient barrows, eradicate goblin warlords, and defeat Gorgaroth the Corrupted Treant.",
-                bgTheme: "forest",
-                totalStars: 24,
-                starMilestones: [
-                    { stars: 6, claimed: true, rewards: "10,000 🪙 + 50 💎" },
-                    { stars: 14, claimed: false, claimable: true, rewards: "25,000 🪙 + 150 💎 + 5x Galahorn Soul Stones" },
-                    { stars: 24, claimed: false, claimable: false, rewards: "50,000 🪙 + 300 💎 + Sunforged Holy Relic" }
-                ],
-                stages: [
-                    {
-                        id: "1-1",
-                        number: 1,
-                        name: "Border Patrol",
-                        type: "normal",
-                        status: "cleared",
-                        stars: 3,
-                        energyCost: 6,
-                        recPower: 950,
-                        mapPos: { x: 12, y: 78 },
-                        primaryMob: "goblin_slicer",
-                        enemies: [
-                            { id: "goblin_slicer", name: "Goblin Slicer", count: 3, level: 12 }
-                        ],
-                        loot: [
-                            { name: "Minor EXP Potion", qty: 3, icon: "🧪" },
-                            { name: "Rusty Dirk Scrap", qty: 1, icon: "🗡️" }
-                        ],
-                        firstClear: "500 🪙 + 20 💎"
-                    },
-                    {
-                        id: "1-2",
-                        number: 2,
-                        name: "Ambush Clearing",
-                        type: "normal",
-                        status: "cleared",
-                        stars: 3,
-                        energyCost: 6,
-                        recPower: 1120,
-                        mapPos: { x: 23, y: 64 },
-                        primaryMob: "goblin_shaman",
-                        enemies: [
-                            { id: "goblin_slicer", name: "Goblin Slicer", count: 2, level: 13 },
-                            { id: "goblin_shaman", name: "Goblin Shaman", count: 1, level: 13 }
-                        ],
-                        loot: [
-                            { name: "Minor EXP Potion", qty: 4, icon: "🧪" },
-                            { name: "Galahorn Soul Stone", qty: 1, icon: "✨" }
-                        ],
-                        firstClear: "750 🪙 + 25 💎"
-                    },
-                    {
-                        id: "1-3",
-                        number: 3,
-                        name: "Whispering Grove",
-                        type: "normal",
-                        status: "cleared",
-                        stars: 3,
-                        energyCost: 6,
-                        recPower: 1280,
-                        mapPos: { x: 36, y: 72 },
-                        primaryMob: "venom_arachnid",
-                        enemies: [
-                            { id: "venom_arachnid", name: "Venom Arachnid", count: 2, level: 14 },
-                            { id: "goblin_slicer", name: "Goblin Slicer", count: 1, level: 14 }
-                        ],
-                        loot: [
-                            { name: "Iron Pauldron Scrap", qty: 1, icon: "🛡️" },
-                            { name: "Emeralds", qty: 10, icon: "💎" }
-                        ],
-                        firstClear: "1,000 🪙 + 30 💎"
-                    },
-                    {
-                        id: "1-4",
-                        number: 4,
-                        name: "Watchtower Ruins",
-                        type: "elite",
-                        status: "cleared",
-                        stars: 3,
-                        energyCost: 8,
-                        recPower: 1490,
-                        mapPos: { x: 47, y: 50 },
-                        primaryMob: "orc_bonecrusher",
-                        enemies: [
-                            { id: "orc_bonecrusher", name: "Orc Bonecrusher", count: 1, level: 15 },
-                            { id: "goblin_shaman", name: "Goblin Shaman", count: 2, level: 15 }
-                        ],
-                        loot: [
-                            { name: "Kragmor Soul Stone", qty: 2, icon: "✨" },
-                            { name: "Greater EXP Potion", qty: 2, icon: "🧪" }
-                        ],
-                        firstClear: "1,500 🪙 + 40 💎"
-                    },
-                    {
-                        id: "1-5",
-                        number: 5,
-                        name: "Venomfang Cavern",
-                        type: "miniboss",
-                        status: "cleared",
-                        stars: 2,
-                        energyCost: 8,
-                        recPower: 1650,
-                        mapPos: { x: 59, y: 64 },
-                        primaryMob: "venom_arachnid",
-                        enemies: [
-                            { id: "venom_arachnid", name: "Venom Arachnid", count: 3, level: 16 },
-                            { id: "goblin_shaman", name: "Goblin Shaman", count: 1, level: 16 }
-                        ],
-                        loot: [
-                            { name: "Lyra Soul Stone", qty: 2, icon: "✨" },
-                            { name: "Toxic Venom Gland", qty: 1, icon: "🧪" }
-                        ],
-                        firstClear: "2,000 🪙 + 50 💎"
-                    },
-                    {
-                        id: "1-6",
-                        number: 6,
-                        name: "Defiled Shrine",
-                        type: "normal",
-                        status: "unlocked",
-                        stars: 0,
-                        energyCost: 6,
-                        recPower: 1820,
-                        mapPos: { x: 70, y: 46 },
-                        primaryMob: "goblin_shaman",
-                        enemies: [
-                            { id: "orc_bonecrusher", name: "Orc Bonecrusher", count: 1, level: 17 },
-                            { id: "goblin_shaman", name: "Goblin Shaman", count: 2, level: 17 }
-                        ],
-                        loot: [
-                            { name: "Aurelia Soul Stone", qty: 1, icon: "✨" },
-                            { name: "Gold Pouch", qty: 1, icon: "🪙" }
-                        ],
-                        firstClear: "2,500 🪙 + 60 💎"
-                    },
-                    {
-                        id: "1-7",
-                        number: 7,
-                        name: "Sanctuary Road",
-                        type: "elite",
-                        status: "locked",
-                        stars: 0,
-                        energyCost: 8,
-                        recPower: 2050,
-                        mapPos: { x: 80, y: 32 },
-                        primaryMob: "orc_bonecrusher",
-                        enemies: [
-                            { id: "orc_bonecrusher", name: "Orc Bonecrusher", count: 2, level: 18 },
-                            { id: "goblin_shaman", name: "Goblin Shaman", count: 1, level: 18 }
-                        ],
-                        loot: [
-                            { name: "Ignis Soul Stone", qty: 2, icon: "✨" },
-                            { name: "Archmage Robe Scrap", qty: 1, icon: "🥋" }
-                        ],
-                        firstClear: "3,000 🪙 + 75 💎"
-                    },
-                    {
-                        id: "1-8",
-                        number: 8,
-                        name: "Gorgaroth's Sanctum",
-                        type: "boss",
-                        status: "locked",
-                        stars: 0,
-                        energyCost: 10,
-                        recPower: 2400,
-                        mapPos: { x: 89, y: 16 },
-                        primaryMob: "gorgaroth_boss",
-                        enemies: [
-                            { id: "gorgaroth_boss", name: "Gorgaroth", count: 1, level: 20 },
-                            { id: "goblin_shaman", name: "Goblin Shaman", count: 2, level: 18 }
-                        ],
-                        loot: [
-                            { name: "Ancient Treant Heart", qty: 1, icon: "🔥" },
-                            { name: "Galahorn Soul Stone", qty: 5, icon: "✨" },
-                            { name: "Emerald Stash (100)", qty: 1, icon: "💎" }
-                        ],
-                        firstClear: "5,000 🪙 + 150 💎 + Epic Blade"
-                    }
-                ]
-            }
-        ];
+        this.chapters = [];
+        this.initFromData();
 
-        // 3D Mini Inspector for Mobs in Stage Drawer & Bestiary
+        // 3D Mini Inspector// 3D Mini Inspector for Mobs in Stage Drawer & Bestiary
         this.previewScene = null;
         this.previewCamera = null;
         this.previewRenderer = null;
         this.previewMobInstance = null;
         this.previewClock = new THREE.Clock();
         this.previewRunning = false;
+    }
+
+    initFromData() {
+        const campaignData = DataLoader.getCampaign();
+        if (campaignData && campaignData.chapters && campaignData.chapters.length > 0) {
+            this.chapters = JSON.parse(JSON.stringify(campaignData.chapters));
+            this.currentChapter = campaignData.currentChapter || 1;
+            this.selectedStageId = campaignData.defaultSelectedStageId || "1-6";
+        }
     }
 
     getCurrentChapterData() {

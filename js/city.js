@@ -701,13 +701,9 @@ class VoxelCitySquare {
     // =========================================================================
     buildStreetlightsAndTrees() {
         // 6 Stylized Voxel Fantasy Trees with tiered block foliage
-        const treeLocations = [
-            [-11, -3],
-            [11, -8],
-            [11, 8],
-            [-16, 2],
-            [8.5, 11.5],
-            [-8.5, 11.5]
+        const cityData = (window.DataLoader && DataLoader.getCity()) || {};
+        const treeLocations = cityData.treeLocations || [
+            [-11, -3], [11, -8], [11, 8], [-16, 2], [8.5, 11.5], [-8.5, 11.5]
         ];
 
         treeLocations.forEach(([tx, tz], idx) => {
@@ -715,13 +711,8 @@ class VoxelCitySquare {
         });
 
         // 6 Plaza Perimeter Streetlights (Ornate Warm Amber Lanterns)
-        const lightPositions = [
-            [-7.5, -7.5],
-            [7.5, -7.5],
-            [-7.5, 7.5],
-            [7.5, 7.5],
-            [0, -8.5],
-            [0, 8.5]
+        const lightPositions = cityData.streetlightLocations || [
+            [-7.5, -7.5], [7.5, -7.5], [-7.5, 7.5], [7.5, 7.5], [0, -8.5], [0, 8.5]
         ];
         const postMat = new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.8, roughness: 0.3 });
         const lanternGlassMat = new THREE.MeshStandardMaterial({
@@ -900,13 +891,25 @@ class VoxelCitySquare {
     // 12. FLOATING 3D LANDMARK BILLBOARD BADGES
     // =========================================================================
     buildInteractiveBadges() {
-        const badgeConfigs = [
-            { key: 'atrium',   text: 'Soul Atrium',     icon: '🔮', color: '#38bdf8', pos: [0, 4.8, 0] },
-            { key: 'campaign', text: 'Campaign Portal', icon: '🌌', color: '#0ea5e9', pos: [0, 9.5, -13.5] },
-            { key: 'arena',    text: 'PvP Arena',       icon: '⚔️', color: '#ef4444', pos: [14, 7.8, 0] },
-            { key: 'merchant', text: 'Merchant Bazaar', icon: '🛒', color: '#f59e0b', pos: [-11, 4.6, 9] },
-            { key: 'airship',  text: 'Valkyrie Dock',   icon: '🎈', color: '#a855f7', pos: [-12, 8.6, -9] }
-        ];
+        const cityData = (window.DataLoader && DataLoader.getCity()) || {};
+        let badgeConfigs = [];
+        if (cityData.landmarks) {
+            badgeConfigs = Object.entries(cityData.landmarks).map(([key, lm]) => ({
+                key,
+                text: (lm.badge && lm.badge.text) || lm.name,
+                icon: (lm.badge && lm.badge.icon) || '✨',
+                color: (lm.badge && lm.badge.color) || '#38bdf8',
+                pos: (lm.badge && lm.badge.pos) || [0, 5, 0]
+            }));
+        } else {
+            badgeConfigs = [
+                { key: 'atrium',   text: 'Soul Atrium',     icon: '🔮', color: '#38bdf8', pos: [0, 4.8, 0] },
+                { key: 'campaign', text: 'Campaign Portal', icon: '🌌', color: '#0ea5e9', pos: [0, 9.5, -13.5] },
+                { key: 'arena',    text: 'PvP Arena',       icon: '⚔️', color: '#ef4444', pos: [14, 7.8, 0] },
+                { key: 'merchant', text: 'Merchant Bazaar', icon: '🛒', color: '#f59e0b', pos: [-11, 4.6, 9] },
+                { key: 'airship',  text: 'Valkyrie Dock',   icon: '🎈', color: '#a855f7', pos: [-12, 8.6, -9] }
+            ];
+        }
 
         badgeConfigs.forEach(cfg => {
             const sprite = this.createBadgeSprite(cfg.text, cfg.icon, cfg.color);

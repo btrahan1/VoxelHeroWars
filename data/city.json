@@ -1,0 +1,67 @@
+{
+  "landmarks": {
+    "atrium": {
+      "name": "Soul Atrium",
+      "position": [0, 0, 0],
+      "camPos": { "x": 0, "y": 3.8, "z": 6.8 },
+      "target": { "x": 0, "y": 2.0, "z": 0 },
+      "badge": { "text": "Soul Atrium", "icon": "🔮", "color": "#38bdf8", "pos": [0, 4.8, 0] }
+    },
+    "campaign": {
+      "name": "Campaign Portal",
+      "position": [0, 0, -14],
+      "camPos": { "x": 0, "y": 4.5, "z": -7.5 },
+      "target": { "x": 0, "y": 3.8, "z": -14 },
+      "badge": { "text": "Campaign Portal", "icon": "🌌", "color": "#0ea5e9", "pos": [0, 9.5, -13.5] }
+    },
+    "arena": {
+      "name": "PvP Arena",
+      "position": [14, 0, 0],
+      "rotationY": -1.5707963,
+      "camPos": { "x": 8.5, "y": 4.2, "z": 0 },
+      "target": { "x": 14, "y": 3.0, "z": 0 },
+      "badge": { "text": "PvP Arena", "icon": "⚔️", "color": "#ef4444", "pos": [14, 7.8, 0] }
+    },
+    "merchant": {
+      "name": "Merchant Bazaar",
+      "position": [-11, 0, 9],
+      "rotationY": 0.785398,
+      "camPos": { "x": -6.5, "y": 3.5, "z": 6.8 },
+      "target": { "x": -11, "y": 1.6, "z": 9 },
+      "badge": { "text": "Merchant Bazaar", "icon": "🛒", "color": "#f59e0b", "pos": [-11, 4.6, 9] }
+    },
+    "airship": {
+      "name": "Valkyrie Airship",
+      "position": [-12, 0, -9],
+      "camPos": { "x": -6.5, "y": 7.5, "z": -3.5 },
+      "target": { "x": -12, "y": 5.5, "z": -8 },
+      "badge": { "text": "Valkyrie Dock", "icon": "🎈", "color": "#a855f7", "pos": [-12, 8.6, -9] }
+    }
+  },
+  "treeLocations": [
+    [-11, -3],
+    [11, -8],
+    [11, 8],
+    [-10, 11],
+    [-5, 12],
+    [12, -2]
+  ],
+  "streetlightLocations": [
+    [-4.5, -4.5],
+    [4.5, -4.5],
+    [-4.5, 4.5],
+    [4.5, 4.5],
+    [0, -9.5],
+    [0, 9.5]
+  ],
+  "fountains": [
+    { "x": -9, "z": -9 },
+    { "x": 9, "z": 9 }
+  ],
+  "bastionTowers": [
+    { "x": -21, "z": -21 },
+    { "x": 21, "z": -21 },
+    { "x": -21, "z": 21 },
+    { "x": 21, "z": 21 }
+  ]
+}

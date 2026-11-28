@@ -1,0 +1,2381 @@
+{
+  "galahorn": {
+    "id": "galahorn",
+    "name": "Sir Galahorn",
+    "title": "The Sunforge Paladin",
+    "role": "Tank",
+    "colorTheme": "#3b82f6",
+    "baseTorsoY": 0.95,
+    "stats": {
+      "hp": 3450,
+      "atk": 180,
+      "def": 320,
+      "mdef": 210,
+      "energy": 100,
+      "attackType": "Physical",
+      "position": "Frontline 1"
+    },
+    "growth": {
+      "hp": 65,
+      "atk": 3.5,
+      "def": 2.8,
+      "mdef": 2
+    },
+    "ultimateDesc": "Aegis of the Sun: Slams his tower shield down, erecting a radiant golden hexagonal barrier that shields all allies and taunts enemies.",
+    "skills": [
+      {
+        "name": "Aegis of the Sun",
+        "desc": "Golden hexagonal barrier grants shield and taunts.",
+        "level": 45,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Radiant Smite",
+        "desc": "Empowers blade with solar fire dealing physical burst.",
+        "level": 40,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Bulwark Aura",
+        "desc": "Passive: Increases armor for all frontline allies.",
+        "level": 35,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Last Stand",
+        "desc": "Survives fatal blows and regenerates health.",
+        "level": 1,
+        "maxLevel": 45,
+        "unlocked": false
+      }
+    ],
+    "gearSlots": [
+      {
+        "id": "tank_helm",
+        "name": "Sunforge Visor",
+        "icon": "🪖",
+        "equipped": true,
+        "statBonus": {
+          "hp": 280,
+          "def": 25
+        }
+      },
+      {
+        "id": "tank_chest",
+        "name": "Knight's Cuirass",
+        "icon": "🥋",
+        "equipped": true,
+        "statBonus": {
+          "hp": 420,
+          "def": 35
+        }
+      },
+      {
+        "id": "tank_gloves",
+        "name": "Iron Gauntlets",
+        "icon": "🧤",
+        "equipped": true,
+        "statBonus": {
+          "def": 20,
+          "mdef": 15
+        }
+      },
+      {
+        "id": "tank_ring",
+        "name": "Crusader's Seal",
+        "icon": "💍",
+        "equipped": false,
+        "statBonus": {
+          "hp": 150,
+          "mdef": 25
+        }
+      },
+      {
+        "id": "tank_shield",
+        "name": "Tower Buckler",
+        "icon": "🛡️",
+        "equipped": false,
+        "statBonus": {
+          "hp": 350,
+          "def": 40
+        }
+      },
+      {
+        "id": "tank_boots",
+        "name": "Heavy Sabatons",
+        "icon": "👢",
+        "equipped": false,
+        "statBonus": {
+          "hp": 200,
+          "def": 18
+        }
+      }
+    ],
+    "model": {
+      "materials": {
+        "steel": {
+          "color": "#94a3b8",
+          "metalness": 0.85,
+          "roughness": 0.25
+        },
+        "gold": {
+          "color": "#f59e0b",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        "blue": {
+          "color": "#1d4ed8",
+          "roughness": 0.6
+        },
+        "cape": {
+          "color": "#1e3a8a",
+          "roughness": 0.7,
+          "side": 2
+        },
+        "skin": {
+          "color": "#d4a373",
+          "roughness": 0.8
+        },
+        "visorGlow": {
+          "type": "basic",
+          "color": "#0284c7"
+        },
+        "swordFuller": {
+          "color": "#fef08a",
+          "emissive": "#f59e0b",
+          "emissiveIntensity": 1.2
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            0.95,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.7,
+                0.75,
+                0.45
+              ],
+              "mat": "steel",
+              "shadow": true
+            },
+            {
+              "size": [
+                0.12,
+                0.45,
+                0.04
+              ],
+              "mat": "gold",
+              "pos": [
+                0,
+                0.05,
+                0.23
+              ]
+            },
+            {
+              "size": [
+                0.35,
+                0.12,
+                0.04
+              ],
+              "mat": "gold",
+              "pos": [
+                0,
+                0.08,
+                0.23
+              ]
+            },
+            {
+              "size": [
+                0.72,
+                0.12,
+                0.47
+              ],
+              "mat": "blue",
+              "pos": [
+                0,
+                -0.32,
+                0
+              ]
+            },
+            {
+              "size": [
+                0.18,
+                0.16,
+                0.05
+              ],
+              "mat": "gold",
+              "pos": [
+                0,
+                -0.32,
+                0.24
+              ]
+            },
+            {
+              "id": "capeMesh",
+              "size": [
+                0.65,
+                0.95,
+                0.04
+              ],
+              "mat": "cape",
+              "pos": [
+                0,
+                -0.15,
+                -0.25
+              ]
+            },
+            {
+              "size": [
+                0.32,
+                0.22,
+                0.36
+              ],
+              "mat": "gold",
+              "pos": [
+                -0.48,
+                0.32,
+                0
+              ]
+            },
+            {
+              "size": [
+                0.32,
+                0.22,
+                0.36
+              ],
+              "mat": "gold",
+              "pos": [
+                0.48,
+                0.32,
+                0
+              ]
+            },
+            {
+              "id": "headGroup",
+              "pos": [
+                0,
+                0.6,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.48,
+                    0.48,
+                    0.48
+                  ],
+                  "mat": "steel",
+                  "shadow": true
+                },
+                {
+                  "size": [
+                    0.08,
+                    0.32,
+                    0.22
+                  ],
+                  "mat": "gold",
+                  "pos": [
+                    -0.28,
+                    0.16,
+                    -0.05
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -0.3
+                  ]
+                },
+                {
+                  "size": [
+                    0.08,
+                    0.32,
+                    0.22
+                  ],
+                  "mat": "gold",
+                  "pos": [
+                    0.28,
+                    0.16,
+                    -0.05
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    0.3
+                  ]
+                },
+                {
+                  "size": [
+                    0.34,
+                    0.08,
+                    0.04
+                  ],
+                  "mat": "visorGlow",
+                  "pos": [
+                    0,
+                    0.04,
+                    0.25
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leftArm",
+              "pos": [
+                -0.48,
+                0.22,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.22,
+                    0.58,
+                    0.22
+                  ],
+                  "mat": "steel",
+                  "pos": [
+                    0,
+                    -0.22,
+                    0
+                  ]
+                },
+                {
+                  "type": "group",
+                  "pos": [
+                    -0.16,
+                    -0.2,
+                    0.22
+                  ],
+                  "children": [
+                    {
+                      "size": [
+                        0.55,
+                        0.95,
+                        0.08
+                      ],
+                      "mat": "blue"
+                    },
+                    {
+                      "size": [
+                        0.58,
+                        0.98,
+                        0.06
+                      ],
+                      "mat": "gold",
+                      "pos": [
+                        0,
+                        0,
+                        -0.01
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.18,
+                        0.18,
+                        0.06
+                      ],
+                      "mat": "gold",
+                      "pos": [
+                        0,
+                        0.12,
+                        0.05
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rightArm",
+              "pos": [
+                0.48,
+                0.22,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.22,
+                    0.58,
+                    0.22
+                  ],
+                  "mat": "steel",
+                  "pos": [
+                    0,
+                    -0.22,
+                    0
+                  ]
+                },
+                {
+                  "type": "group",
+                  "pos": [
+                    0,
+                    -0.42,
+                    0.18
+                  ],
+                  "rot": [
+                    1.047197,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "size": [
+                        0.08,
+                        0.26,
+                        0.08
+                      ],
+                      "mat": "gold"
+                    },
+                    {
+                      "size": [
+                        0.38,
+                        0.08,
+                        0.12
+                      ],
+                      "mat": "gold",
+                      "pos": [
+                        0,
+                        0.14,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.18,
+                        0.95,
+                        0.05
+                      ],
+                      "mat": "steel",
+                      "pos": [
+                        0,
+                        0.64,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.06,
+                        0.75,
+                        0.06
+                      ],
+                      "mat": "swordFuller",
+                      "pos": [
+                        0,
+                        0.64,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leftLeg",
+          "pos": [
+            -0.18,
+            0.65,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.26,
+                0.65,
+                0.28
+              ],
+              "mat": "steel",
+              "pos": [
+                0,
+                -0.32,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rightLeg",
+          "pos": [
+            0.18,
+            0.65,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.26,
+                0.65,
+                0.28
+              ],
+              "mat": "steel",
+              "pos": [
+                0,
+                -0.32,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "kragmor": {
+    "id": "kragmor",
+    "name": "Kragmor the Ironhide",
+    "title": "The Orc Berserker",
+    "role": "Brawler",
+    "colorTheme": "#ef4444",
+    "baseTorsoY": 1,
+    "stats": {
+      "hp": 2980,
+      "atk": 340,
+      "def": 210,
+      "mdef": 130,
+      "energy": 100,
+      "attackType": "Physical Cleave",
+      "position": "Frontline 2"
+    },
+    "growth": {
+      "hp": 58,
+      "atk": 5.2,
+      "def": 2,
+      "mdef": 1.4
+    },
+    "ultimateDesc": "Earthshaker Slam: Leaps high into the air and crashes down with twin battleaxes, blasting explosive shockwave rings that stun the frontline.",
+    "skills": [
+      {
+        "name": "Earthshaker Slam",
+        "desc": "Leaps and crashes down with twin axes, blasting shockwaves.",
+        "level": 45,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Bloodrage Cleave",
+        "desc": "Swings both axes in a whirlwind hitting multiple enemies.",
+        "level": 42,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Iron Hide",
+        "desc": "Passive: Hardens skin, reducing incoming physical damage by 18%.",
+        "level": 38,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Undying Wrath",
+        "desc": "When HP falls below 20%, attack speed increases by 50%.",
+        "level": 1,
+        "maxLevel": 45,
+        "unlocked": false
+      }
+    ],
+    "gearSlots": [
+      {
+        "id": "brawler_axe",
+        "name": "Twin Greataxe Shard",
+        "icon": "🪓",
+        "equipped": true,
+        "statBonus": {
+          "atk": 45,
+          "hp": 120
+        }
+      },
+      {
+        "id": "brawler_belt",
+        "name": "Ironhide Girdle",
+        "icon": "🥋",
+        "equipped": true,
+        "statBonus": {
+          "hp": 320,
+          "def": 20
+        }
+      },
+      {
+        "id": "brawler_spikes",
+        "name": "Spiked Pauldrons",
+        "icon": "⚙️",
+        "equipped": false,
+        "statBonus": {
+          "atk": 25,
+          "def": 18
+        }
+      },
+      {
+        "id": "brawler_skull",
+        "name": "Bone Skullcap",
+        "icon": "💀",
+        "equipped": true,
+        "statBonus": {
+          "hp": 250,
+          "atk": 20
+        }
+      },
+      {
+        "id": "brawler_boots",
+        "name": "War Striders",
+        "icon": "👢",
+        "equipped": true,
+        "statBonus": {
+          "hp": 180,
+          "speed": 0.05
+        }
+      },
+      {
+        "id": "brawler_talisman",
+        "name": "Bloodfang Charm",
+        "icon": "📿",
+        "equipped": false,
+        "statBonus": {
+          "atk": 35,
+          "hp": 150
+        }
+      }
+    ],
+    "model": {
+      "materials": {
+        "orcSkin": {
+          "color": "#15803d",
+          "roughness": 0.8
+        },
+        "iron": {
+          "color": "#334155",
+          "metalness": 0.8,
+          "roughness": 0.3
+        },
+        "darkIron": {
+          "color": "#1e293b",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        "leather": {
+          "color": "#78350f",
+          "roughness": 0.9
+        },
+        "redEyes": {
+          "type": "basic",
+          "color": "#ef4444"
+        },
+        "bone": {
+          "color": "#fef08a",
+          "roughness": 0.6
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.85,
+                0.8,
+                0.52
+              ],
+              "mat": "orcSkin",
+              "shadow": true
+            },
+            {
+              "size": [
+                0.87,
+                0.16,
+                0.54
+              ],
+              "mat": "leather",
+              "pos": [
+                0,
+                0.12,
+                0
+              ],
+              "rot": [
+                0,
+                0,
+                -0.4
+              ]
+            },
+            {
+              "size": [
+                0.38,
+                0.26,
+                0.42
+              ],
+              "mat": "iron",
+              "pos": [
+                -0.56,
+                0.35,
+                0
+              ]
+            },
+            {
+              "size": [
+                0.08,
+                0.25,
+                0.08
+              ],
+              "mat": "darkIron",
+              "pos": [
+                -0.56,
+                0.52,
+                0
+              ]
+            },
+            {
+              "size": [
+                0.38,
+                0.26,
+                0.42
+              ],
+              "mat": "iron",
+              "pos": [
+                0.56,
+                0.35,
+                0
+              ]
+            },
+            {
+              "size": [
+                0.08,
+                0.25,
+                0.08
+              ],
+              "mat": "darkIron",
+              "pos": [
+                0.56,
+                0.52,
+                0
+              ]
+            },
+            {
+              "id": "headGroup",
+              "pos": [
+                0,
+                0.62,
+                0.06
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.56,
+                    0.52,
+                    0.52
+                  ],
+                  "mat": "orcSkin"
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.06,
+                    0.02
+                  ],
+                  "mat": "redEyes",
+                  "pos": [
+                    -0.16,
+                    0.08,
+                    0.262
+                  ]
+                },
+                {
+                  "size": [
+                    0.1,
+                    0.06,
+                    0.02
+                  ],
+                  "mat": "redEyes",
+                  "pos": [
+                    0.16,
+                    0.08,
+                    0.262
+                  ]
+                },
+                {
+                  "size": [
+                    0.48,
+                    0.22,
+                    0.2
+                  ],
+                  "mat": "orcSkin",
+                  "pos": [
+                    0,
+                    -0.16,
+                    0.2
+                  ]
+                },
+                {
+                  "size": [
+                    0.08,
+                    0.22,
+                    0.08
+                  ],
+                  "mat": "bone",
+                  "pos": [
+                    -0.18,
+                    -0.04,
+                    0.28
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -0.15
+                  ]
+                },
+                {
+                  "size": [
+                    0.08,
+                    0.22,
+                    0.08
+                  ],
+                  "mat": "bone",
+                  "pos": [
+                    0.18,
+                    -0.04,
+                    0.28
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    0.15
+                  ]
+                },
+                {
+                  "size": [
+                    0.16,
+                    0.32,
+                    0.16
+                  ],
+                  "mat": "darkIron",
+                  "pos": [
+                    0,
+                    0.38,
+                    -0.08
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leftArm",
+              "pos": [
+                -0.56,
+                0.25,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.28,
+                    0.65,
+                    0.28
+                  ],
+                  "mat": "orcSkin",
+                  "pos": [
+                    0,
+                    -0.25,
+                    0
+                  ]
+                },
+                {
+                  "type": "group",
+                  "pos": [
+                    0,
+                    -0.38,
+                    0.2
+                  ],
+                  "rot": [
+                    1.047197,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "size": [
+                        0.08,
+                        1.1,
+                        0.08
+                      ],
+                      "mat": "leather"
+                    },
+                    {
+                      "size": [
+                        0.42,
+                        0.34,
+                        0.04
+                      ],
+                      "mat": "iron",
+                      "pos": [
+                        0.2,
+                        0.32,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.32,
+                        0.24,
+                        0.04
+                      ],
+                      "mat": "darkIron",
+                      "pos": [
+                        -0.16,
+                        0.32,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rightArm",
+              "pos": [
+                0.56,
+                0.25,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.28,
+                    0.65,
+                    0.28
+                  ],
+                  "mat": "orcSkin",
+                  "pos": [
+                    0,
+                    -0.25,
+                    0
+                  ]
+                },
+                {
+                  "type": "group",
+                  "pos": [
+                    0,
+                    -0.38,
+                    0.2
+                  ],
+                  "rot": [
+                    1.047197,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "size": [
+                        0.08,
+                        1.1,
+                        0.08
+                      ],
+                      "mat": "leather"
+                    },
+                    {
+                      "size": [
+                        0.42,
+                        0.34,
+                        0.04
+                      ],
+                      "mat": "iron",
+                      "pos": [
+                        0.2,
+                        0.32,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.32,
+                        0.24,
+                        0.04
+                      ],
+                      "mat": "darkIron",
+                      "pos": [
+                        -0.16,
+                        0.32,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leftLeg",
+          "pos": [
+            -0.22,
+            0.65,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.32,
+                0.65,
+                0.34
+              ],
+              "mat": "leather",
+              "pos": [
+                0,
+                -0.32,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rightLeg",
+          "pos": [
+            0.22,
+            0.65,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.32,
+                0.65,
+                0.34
+              ],
+              "mat": "leather",
+              "pos": [
+                0,
+                -0.32,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "ignis": {
+    "id": "ignis",
+    "name": "Ignis the Cinder Weaver",
+    "title": "The Pyromancer Archmage",
+    "role": "Mage",
+    "colorTheme": "#f97316",
+    "baseTorsoY": 1.05,
+    "stats": {
+      "hp": 2150,
+      "atk": 480,
+      "def": 120,
+      "mdef": 380,
+      "energy": 100,
+      "attackType": "Magic Splash",
+      "position": "Midline 1"
+    },
+    "growth": {
+      "hp": 42,
+      "atk": 7.5,
+      "def": 1.2,
+      "mdef": 4.8
+    },
+    "ultimateDesc": "Meteor Tempest: Channels arcane flame and rains 3 massive molten fireballs from the sky, detonating across the entire enemy squad.",
+    "skills": [
+      {
+        "name": "Meteor Tempest",
+        "desc": "Channels arcane flame raining 3 massive molten meteors.",
+        "level": 45,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Fireball Volley",
+        "desc": "Launches bouncing fire orbs dealing splash magic damage.",
+        "level": 43,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Ignited Soul",
+        "desc": "Passive: Spells apply burning damage over 5 seconds.",
+        "level": 35,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Cauterize",
+        "desc": "Converts excess fire energy into a fiery shield when struck.",
+        "level": 1,
+        "maxLevel": 45,
+        "unlocked": false
+      }
+    ],
+    "gearSlots": [
+      {
+        "id": "mage_staff",
+        "name": "Cinder Staff Shard",
+        "icon": "🪄",
+        "equipped": true,
+        "statBonus": {
+          "atk": 55,
+          "mdef": 15
+        }
+      },
+      {
+        "id": "mage_robe",
+        "name": "Archmage Robes",
+        "icon": "🥋",
+        "equipped": true,
+        "statBonus": {
+          "hp": 210,
+          "mdef": 35
+        }
+      },
+      {
+        "id": "mage_orb",
+        "name": "Flame Core Orb",
+        "icon": "🔮",
+        "equipped": false,
+        "statBonus": {
+          "atk": 35,
+          "mdef": 20
+        }
+      },
+      {
+        "id": "mage_amulet",
+        "name": "Phoenix Pendant",
+        "icon": "📿",
+        "equipped": false,
+        "statBonus": {
+          "hp": 160,
+          "atk": 25
+        }
+      },
+      {
+        "id": "mage_circlet",
+        "name": "Pyromancer Circlet",
+        "icon": "👑",
+        "equipped": true,
+        "statBonus": {
+          "mdef": 25,
+          "atk": 30
+        }
+      },
+      {
+        "id": "mage_sandals",
+        "name": "Ashen Slippers",
+        "icon": "🥿",
+        "equipped": false,
+        "statBonus": {
+          "hp": 140,
+          "speed": 0.05
+        }
+      }
+    ],
+    "model": {
+      "materials": {
+        "robeDark": {
+          "color": "#1e1b4b",
+          "roughness": 0.8
+        },
+        "robeRed": {
+          "color": "#d97706",
+          "roughness": 0.7
+        },
+        "gold": {
+          "color": "#fbbf24",
+          "metalness": 0.9,
+          "roughness": 0.2
+        },
+        "wood": {
+          "color": "#78350f",
+          "roughness": 0.9
+        },
+        "eyes": {
+          "type": "basic",
+          "color": "#facc15"
+        },
+        "cowlBlack": {
+          "type": "basic",
+          "color": "#050409"
+        },
+        "flameSphere": {
+          "color": "#f97316",
+          "emissive": "#ea580c",
+          "emissiveIntensity": 1.6,
+          "roughness": 0.1
+        },
+        "spark": {
+          "type": "basic",
+          "color": "#facc15"
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            1.05,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.62,
+                0.85,
+                0.44
+              ],
+              "mat": "robeDark",
+              "shadow": true
+            },
+            {
+              "size": [
+                0.16,
+                0.86,
+                0.04
+              ],
+              "mat": "robeRed",
+              "pos": [
+                -0.18,
+                0,
+                0.23
+              ]
+            },
+            {
+              "size": [
+                0.16,
+                0.86,
+                0.04
+              ],
+              "mat": "robeRed",
+              "pos": [
+                0.18,
+                0,
+                0.23
+              ]
+            },
+            {
+              "id": "headGroup",
+              "pos": [
+                0,
+                0.65,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.52,
+                    0.52,
+                    0.52
+                  ],
+                  "mat": "robeDark"
+                },
+                {
+                  "size": [
+                    0.42,
+                    0.42,
+                    0.06
+                  ],
+                  "mat": "cowlBlack",
+                  "pos": [
+                    0,
+                    0,
+                    0.24
+                  ]
+                },
+                {
+                  "size": [
+                    0.09,
+                    0.05,
+                    0.02
+                  ],
+                  "mat": "eyes",
+                  "pos": [
+                    -0.12,
+                    0.04,
+                    0.26
+                  ]
+                },
+                {
+                  "size": [
+                    0.09,
+                    0.05,
+                    0.02
+                  ],
+                  "mat": "eyes",
+                  "pos": [
+                    0.12,
+                    0.04,
+                    0.26
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rightArm",
+              "pos": [
+                0.44,
+                0.25,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.2,
+                    0.55,
+                    0.2
+                  ],
+                  "mat": "robeDark",
+                  "pos": [
+                    0,
+                    -0.22,
+                    0
+                  ]
+                },
+                {
+                  "type": "group",
+                  "pos": [
+                    0,
+                    -0.25,
+                    0.25
+                  ],
+                  "rot": [
+                    0.785398,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "size": [
+                        0.08,
+                        1.45,
+                        0.08
+                      ],
+                      "mat": "wood"
+                    },
+                    {
+                      "size": [
+                        0.24,
+                        0.18,
+                        0.24
+                      ],
+                      "mat": "gold",
+                      "pos": [
+                        0,
+                        0.72,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "staffOrb",
+                      "type": "sphere",
+                      "size": [
+                        0.18,
+                        20,
+                        20
+                      ],
+                      "mat": "flameSphere",
+                      "pos": [
+                        0,
+                        0.95,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leftArm",
+              "pos": [
+                -0.44,
+                0.25,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.2,
+                    0.55,
+                    0.2
+                  ],
+                  "mat": "robeDark",
+                  "pos": [
+                    0,
+                    -0.22,
+                    0
+                  ]
+                },
+                {
+                  "arrayId": "orbitSparks",
+                  "type": "sphere",
+                  "size": [
+                    0.06,
+                    12,
+                    12
+                  ],
+                  "mat": "spark"
+                },
+                {
+                  "arrayId": "orbitSparks",
+                  "type": "sphere",
+                  "size": [
+                    0.06,
+                    12,
+                    12
+                  ],
+                  "mat": "spark"
+                },
+                {
+                  "arrayId": "orbitSparks",
+                  "type": "sphere",
+                  "size": [
+                    0.06,
+                    12,
+                    12
+                  ],
+                  "mat": "spark"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "skirt",
+          "size": [
+            0.68,
+            0.75,
+            0.48
+          ],
+          "mat": "robeDark",
+          "pos": [
+            0,
+            0.42,
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "lyra": {
+    "id": "lyra",
+    "name": "Lyra Swiftwind",
+    "title": "The Elven Ranger",
+    "role": "Ranger",
+    "colorTheme": "#10b981",
+    "baseTorsoY": 0.95,
+    "stats": {
+      "hp": 2280,
+      "atk": 420,
+      "def": 160,
+      "mdef": 180,
+      "energy": 100,
+      "attackType": "Physical Piercing",
+      "position": "Backline 1"
+    },
+    "growth": {
+      "hp": 48,
+      "atk": 6.8,
+      "def": 1.8,
+      "mdef": 2.2
+    },
+    "ultimateDesc": "Shadow Dash Volley: Teleports behind the furthest enemy hero with a critical slash, followed by a 5-arrow fan barrage.",
+    "skills": [
+      {
+        "name": "Shadow Dash Volley",
+        "desc": "Critical dash followed by a fan of 5 piercing arrows.",
+        "level": 45,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Windrunner Arrow",
+        "desc": "Fires a supersonic arrow piercing through all enemies in a line.",
+        "level": 41,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Eagle Eye",
+        "desc": "Passive: Increases critical hit rate and critical damage by 22%.",
+        "level": 36,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Elusive Grace",
+        "desc": "Grants 25% chance to dodge any incoming physical attack.",
+        "level": 1,
+        "maxLevel": 45,
+        "unlocked": false
+      }
+    ],
+    "gearSlots": [
+      {
+        "id": "ranger_bow",
+        "name": "Recurve Bow Shard",
+        "icon": "🏹",
+        "equipped": true,
+        "statBonus": {
+          "atk": 50,
+          "speed": 0.05
+        }
+      },
+      {
+        "id": "ranger_quiver",
+        "name": "Feathered Quiver",
+        "icon": "🎒",
+        "equipped": true,
+        "statBonus": {
+          "atk": 30,
+          "hp": 120
+        }
+      },
+      {
+        "id": "ranger_cloak",
+        "name": "Windrunner Mantle",
+        "icon": "🥋",
+        "equipped": true,
+        "statBonus": {
+          "def": 18,
+          "mdef": 22
+        }
+      },
+      {
+        "id": "ranger_boots",
+        "name": "Shadowleaf Boots",
+        "icon": "👢",
+        "equipped": false,
+        "statBonus": {
+          "speed": 0.08,
+          "hp": 110
+        }
+      },
+      {
+        "id": "ranger_bracers",
+        "name": "Elven Wristguards",
+        "icon": "🧤",
+        "equipped": false,
+        "statBonus": {
+          "atk": 25,
+          "def": 15
+        }
+      },
+      {
+        "id": "ranger_ring",
+        "name": "Zephyr Band",
+        "icon": "💍",
+        "equipped": false,
+        "statBonus": {
+          "atk": 35,
+          "speed": 0.04
+        }
+      }
+    ],
+    "model": {
+      "materials": {
+        "green": {
+          "color": "#059669",
+          "roughness": 0.7
+        },
+        "leather": {
+          "color": "#92400e",
+          "roughness": 0.8
+        },
+        "gold": {
+          "color": "#fbbf24",
+          "metalness": 0.8,
+          "roughness": 0.2
+        },
+        "silver": {
+          "color": "#e2e8f0",
+          "metalness": 0.9,
+          "roughness": 0.15
+        },
+        "skin": {
+          "color": "#fcd34d",
+          "roughness": 0.8
+        },
+        "hair": {
+          "color": "#d97706",
+          "roughness": 0.9
+        },
+        "bowstring": {
+          "type": "basic",
+          "color": "#ffffff"
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            0.95,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.56,
+                0.72,
+                0.38
+              ],
+              "mat": "green",
+              "shadow": true
+            },
+            {
+              "size": [
+                0.58,
+                0.1,
+                0.4
+              ],
+              "mat": "leather",
+              "pos": [
+                0,
+                -0.28,
+                0
+              ]
+            },
+            {
+              "type": "group",
+              "pos": [
+                0,
+                0.05,
+                -0.24
+              ],
+              "rot": [
+                0,
+                0,
+                0.25
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.2,
+                    0.65,
+                    0.18
+                  ],
+                  "mat": "leather"
+                },
+                {
+                  "size": [
+                    0.04,
+                    0.22,
+                    0.04
+                  ],
+                  "mat": "silver",
+                  "pos": [
+                    -0.06,
+                    0.38,
+                    0
+                  ]
+                },
+                {
+                  "size": [
+                    0.04,
+                    0.22,
+                    0.04
+                  ],
+                  "mat": "silver",
+                  "pos": [
+                    0,
+                    0.38,
+                    0
+                  ]
+                },
+                {
+                  "size": [
+                    0.04,
+                    0.22,
+                    0.04
+                  ],
+                  "mat": "silver",
+                  "pos": [
+                    0.06,
+                    0.38,
+                    0
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "headGroup",
+              "pos": [
+                0,
+                0.58,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.45,
+                    0.45,
+                    0.45
+                  ],
+                  "mat": "skin"
+                },
+                {
+                  "size": [
+                    0.48,
+                    0.2,
+                    0.48
+                  ],
+                  "mat": "hair",
+                  "pos": [
+                    0,
+                    0.2,
+                    0
+                  ]
+                },
+                {
+                  "size": [
+                    0.18,
+                    0.12,
+                    0.06
+                  ],
+                  "mat": "skin",
+                  "pos": [
+                    -0.28,
+                    0.06,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    -0.35
+                  ]
+                },
+                {
+                  "size": [
+                    0.18,
+                    0.12,
+                    0.06
+                  ],
+                  "mat": "skin",
+                  "pos": [
+                    0.28,
+                    0.06,
+                    0
+                  ],
+                  "rot": [
+                    0,
+                    0,
+                    0.35
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leftArm",
+              "pos": [
+                -0.38,
+                0.22,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.18,
+                    0.54,
+                    0.18
+                  ],
+                  "mat": "green",
+                  "pos": [
+                    0,
+                    -0.22,
+                    0
+                  ]
+                },
+                {
+                  "type": "group",
+                  "pos": [
+                    0,
+                    -0.28,
+                    0.25
+                  ],
+                  "children": [
+                    {
+                      "size": [
+                        0.06,
+                        0.34,
+                        0.06
+                      ],
+                      "mat": "gold"
+                    },
+                    {
+                      "size": [
+                        0.06,
+                        0.38,
+                        0.06
+                      ],
+                      "mat": "silver",
+                      "pos": [
+                        0,
+                        0.32,
+                        -0.06
+                      ],
+                      "rot": [
+                        -0.3,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.06,
+                        0.38,
+                        0.06
+                      ],
+                      "mat": "silver",
+                      "pos": [
+                        0,
+                        -0.32,
+                        -0.06
+                      ],
+                      "rot": [
+                        0.3,
+                        0,
+                        0
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.02,
+                        1.05,
+                        0.02
+                      ],
+                      "mat": "bowstring",
+                      "pos": [
+                        0,
+                        0,
+                        -0.14
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rightArm",
+              "pos": [
+                0.38,
+                0.22,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.18,
+                    0.54,
+                    0.18
+                  ],
+                  "mat": "green",
+                  "pos": [
+                    0,
+                    -0.22,
+                    0
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leftLeg",
+          "pos": [
+            -0.14,
+            0.65,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.2,
+                0.65,
+                0.22
+              ],
+              "mat": "leather",
+              "pos": [
+                0,
+                -0.32,
+                0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rightLeg",
+          "pos": [
+            0.14,
+            0.65,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.2,
+                0.65,
+                0.22
+              ],
+              "mat": "leather",
+              "pos": [
+                0,
+                -0.32,
+                0
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "aurelia": {
+    "id": "aurelia",
+    "name": "Aurelia the Star Seer",
+    "title": "The Celestial Healer",
+    "role": "Support",
+    "colorTheme": "#a855f7",
+    "baseTorsoY": 1,
+    "stats": {
+      "hp": 2050,
+      "atk": 190,
+      "def": 140,
+      "mdef": 410,
+      "energy": 100,
+      "attackType": "Magic Healer",
+      "position": "Backline 2"
+    },
+    "growth": {
+      "hp": 45,
+      "atk": 3.2,
+      "def": 1.5,
+      "mdef": 5.2
+    },
+    "ultimateDesc": "Supernova Restoration: Conjures a celestial star sphere that pulses 3 radiant shockwaves, providing massive team healing and cleansing all debuffs.",
+    "skills": [
+      {
+        "name": "Supernova Restoration",
+        "desc": "Conjures a star pulsing 3 radiant shockwaves healing squad.",
+        "level": 45,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Celestial Blessing",
+        "desc": "Bestows a protective light shield on the weakest ally.",
+        "level": 42,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Grace of the Cosmos",
+        "desc": "Passive: Boosts all allies' magic defense and energy regen.",
+        "level": 35,
+        "maxLevel": 45,
+        "unlocked": true
+      },
+      {
+        "name": "Divine Rebirth",
+        "desc": "Once per battle, automatically revives a fallen ally with 40% HP.",
+        "level": 1,
+        "maxLevel": 45,
+        "unlocked": false
+      }
+    ],
+    "gearSlots": [
+      {
+        "id": "support_scepter",
+        "name": "Star Scepter Shard",
+        "icon": "🪄",
+        "equipped": true,
+        "statBonus": {
+          "mdef": 30,
+          "hp": 180
+        }
+      },
+      {
+        "id": "support_crown",
+        "name": "Diadem of Light",
+        "icon": "👑",
+        "equipped": true,
+        "statBonus": {
+          "mdef": 35,
+          "def": 15
+        }
+      },
+      {
+        "id": "support_vestments",
+        "name": "Celestial Vestments",
+        "icon": "🥋",
+        "equipped": true,
+        "statBonus": {
+          "hp": 280,
+          "mdef": 25
+        }
+      },
+      {
+        "id": "support_chalice",
+        "name": "Holy Chalice",
+        "icon": "🏆",
+        "equipped": false,
+        "statBonus": {
+          "hp": 150,
+          "mdef": 20
+        }
+      },
+      {
+        "id": "support_tome",
+        "name": "Book of Prayer",
+        "icon": "📖",
+        "equipped": false,
+        "statBonus": {
+          "atk": 20,
+          "mdef": 25
+        }
+      },
+      {
+        "id": "support_ring",
+        "name": "Halo Band",
+        "icon": "💍",
+        "equipped": false,
+        "statBonus": {
+          "hp": 140,
+          "mdef": 20
+        }
+      }
+    ],
+    "model": {
+      "materials": {
+        "silkWhite": {
+          "color": "#f8fafc",
+          "roughness": 0.4
+        },
+        "amethyst": {
+          "color": "#9333ea",
+          "roughness": 0.5
+        },
+        "gold": {
+          "color": "#fbbf24",
+          "metalness": 0.9,
+          "roughness": 0.15
+        },
+        "cyanGlow": {
+          "color": "#38bdf8",
+          "emissive": "#0284c7",
+          "emissiveIntensity": 1.2,
+          "roughness": 0.1
+        },
+        "skin": {
+          "color": "#fce7f3",
+          "roughness": 0.8
+        },
+        "hair": {
+          "color": "#312e81",
+          "roughness": 0.6
+        },
+        "torusCyan": {
+          "type": "basic",
+          "color": "#38bdf8"
+        }
+      },
+      "parts": [
+        {
+          "id": "torsoGroup",
+          "pos": [
+            0,
+            1,
+            0
+          ],
+          "children": [
+            {
+              "size": [
+                0.54,
+                0.75,
+                0.38
+              ],
+              "mat": "silkWhite",
+              "shadow": true
+            },
+            {
+              "size": [
+                0.56,
+                0.12,
+                0.4
+              ],
+              "mat": "amethyst",
+              "pos": [
+                0,
+                -0.18,
+                0
+              ]
+            },
+            {
+              "size": [
+                0.12,
+                0.12,
+                0.05
+              ],
+              "mat": "gold",
+              "pos": [
+                0,
+                -0.18,
+                0.22
+              ]
+            },
+            {
+              "id": "headGroup",
+              "pos": [
+                0,
+                0.58,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.44,
+                    0.44,
+                    0.44
+                  ],
+                  "mat": "skin"
+                },
+                {
+                  "size": [
+                    0.48,
+                    0.58,
+                    0.48
+                  ],
+                  "mat": "hair",
+                  "pos": [
+                    0,
+                    0.02,
+                    -0.06
+                  ]
+                },
+                {
+                  "type": "group",
+                  "pos": [
+                    0,
+                    0.28,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "size": [
+                        0.46,
+                        0.08,
+                        0.46
+                      ],
+                      "mat": "gold"
+                    },
+                    {
+                      "size": [
+                        0.06,
+                        0.14,
+                        0.06
+                      ],
+                      "mat": "gold",
+                      "pos": [
+                        -0.18,
+                        0.11,
+                        0.22
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.06,
+                        0.14,
+                        0.06
+                      ],
+                      "mat": "gold",
+                      "pos": [
+                        -0.09,
+                        0.11,
+                        0.22
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.06,
+                        0.22,
+                        0.06
+                      ],
+                      "mat": "gold",
+                      "pos": [
+                        0,
+                        0.15,
+                        0.22
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.06,
+                        0.14,
+                        0.06
+                      ],
+                      "mat": "gold",
+                      "pos": [
+                        0.09,
+                        0.11,
+                        0.22
+                      ]
+                    },
+                    {
+                      "size": [
+                        0.06,
+                        0.14,
+                        0.06
+                      ],
+                      "mat": "gold",
+                      "pos": [
+                        0.18,
+                        0.11,
+                        0.22
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "rightArm",
+              "pos": [
+                0.38,
+                0.22,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.18,
+                    0.52,
+                    0.18
+                  ],
+                  "mat": "silkWhite",
+                  "pos": [
+                    0,
+                    -0.2,
+                    0
+                  ]
+                },
+                {
+                  "type": "group",
+                  "pos": [
+                    0,
+                    -0.22,
+                    0.24
+                  ],
+                  "rot": [
+                    0.785398,
+                    0,
+                    0
+                  ],
+                  "children": [
+                    {
+                      "type": "cylinder",
+                      "size": [
+                        0.04,
+                        0.04,
+                        1.2,
+                        12
+                      ],
+                      "mat": "gold"
+                    },
+                    {
+                      "id": "wandStar",
+                      "type": "sphere",
+                      "size": [
+                        0.16,
+                        20,
+                        20
+                      ],
+                      "mat": "cyanGlow",
+                      "pos": [
+                        0,
+                        0.68,
+                        0
+                      ]
+                    },
+                    {
+                      "id": "wandRing",
+                      "type": "torus",
+                      "size": [
+                        0.26,
+                        0.025,
+                        8,
+                        24
+                      ],
+                      "mat": "torusCyan",
+                      "pos": [
+                        0,
+                        0.68,
+                        0
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "leftArm",
+              "pos": [
+                -0.38,
+                0.22,
+                0
+              ],
+              "children": [
+                {
+                  "size": [
+                    0.18,
+                    0.52,
+                    0.18
+                  ],
+                  "mat": "silkWhite",
+                  "pos": [
+                    0,
+                    -0.2,
+                    0
+                  ]
+                },
+                {
+                  "id": "floatingOrb",
+                  "type": "sphere",
+                  "size": [
+                    0.12,
+                    16,
+                    16
+                  ],
+                  "mat": "cyanGlow",
+                  "pos": [
+                    0,
+                    -0.42,
+                    0.2
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dress",
+          "size": [
+            0.62,
+            0.72,
+            0.44
+          ],
+          "mat": "silkWhite",
+          "pos": [
+            0,
+            0.38,
+            0
+          ]
+        }
+      ]
+    }
+  }
+}

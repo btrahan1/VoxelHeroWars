@@ -1,0 +1,739 @@
+{
+  "relicPool": [
+    {
+      "id": "titans_edge",
+      "name": "Titan's Sharp Edge",
+      "icon": "⚔️",
+      "tier": "rare",
+      "desc": "+25% Squad Physical & Magic Attack.",
+      "effect": "stat_atk",
+      "value": 0.25
+    },
+    {
+      "id": "aegis_grace",
+      "name": "Celestial Bulwark",
+      "icon": "🛡️",
+      "tier": "rare",
+      "desc": "+30% Squad Armor and Magic Resist.",
+      "effect": "stat_def",
+      "value": 0.3
+    },
+    {
+      "id": "arcane_well",
+      "name": "Arcane Wellspring",
+      "icon": "🔮",
+      "tier": "legendary",
+      "desc": "Heroes start every floor with +35 Energy.",
+      "effect": "start_energy",
+      "value": 35
+    },
+    {
+      "id": "swift_wind",
+      "name": "Windrunner's Zephyr",
+      "icon": "🏃",
+      "tier": "rare",
+      "desc": "+20% Attack Speed for all squad members.",
+      "effect": "stat_speed",
+      "value": 0.2
+    },
+    {
+      "id": "vampiric_crest",
+      "name": "Bloodfang Leech",
+      "icon": "🩸",
+      "tier": "legendary",
+      "desc": "Basic attacks leech 18% damage dealt as HP.",
+      "effect": "lifesteal",
+      "value": 0.18
+    },
+    {
+      "id": "phoenix_down",
+      "name": "Phoenix Feather",
+      "icon": "🪶",
+      "tier": "legendary",
+      "desc": "Once per run, revive the first fallen hero to 50% HP.",
+      "effect": "auto_revive",
+      "value": 0.5
+    },
+    {
+      "id": "critical_eye",
+      "name": "Celestial Eye",
+      "icon": "👁️",
+      "tier": "rare",
+      "desc": "+20% Critical Strike Chance across all heroes.",
+      "effect": "crit_rate",
+      "value": 0.2
+    },
+    {
+      "id": "divine_protection",
+      "name": "Divine Aegis Barrier",
+      "icon": "✨",
+      "tier": "epic",
+      "desc": "Start each floor with a 15% Max HP damage shield.",
+      "effect": "start_shield",
+      "value": 0.15
+    }
+  ],
+  "vaultShop": [
+    {
+      "id": "elixir_life",
+      "name": "Elixir of Life",
+      "icon": "🍷",
+      "cost": 200,
+      "desc": "Instantly revives 1 fallen hero to 100% HP."
+    },
+    {
+      "id": "stones_galahorn",
+      "name": "10x Galahorn Soul Stones",
+      "icon": "🛡️",
+      "cost": 350,
+      "desc": "Used to evolve Sir Galahorn's Star tier."
+    },
+    {
+      "id": "stones_kragmor",
+      "name": "10x Kragmor Soul Stones",
+      "icon": "🪓",
+      "cost": 350,
+      "desc": "Used to evolve Kragmor the Ironhide."
+    },
+    {
+      "id": "stones_ignis",
+      "name": "10x Ignis Soul Stones",
+      "icon": "🔥",
+      "cost": 350,
+      "desc": "Used to evolve Ignis the Cinder Weaver."
+    },
+    {
+      "id": "stones_lyra",
+      "name": "10x Lyra Soul Stones",
+      "icon": "🏹",
+      "cost": 350,
+      "desc": "Used to evolve Lyra Swiftwind."
+    },
+    {
+      "id": "stones_aurelia",
+      "name": "10x Aurelia Soul Stones",
+      "icon": "✨",
+      "cost": 350,
+      "desc": "Used to evolve Aurelia the Star Seer."
+    },
+    {
+      "id": "bundle_super_exp",
+      "name": "5x Super EXP Potions",
+      "icon": "🧪",
+      "cost": 150,
+      "desc": "Grants +5,000 Hero Experience."
+    }
+  ],
+  "floors": [
+    {
+      "floorNumber": 1,
+      "title": "Floor 1: The Skybound Stair",
+      "type": "normal",
+      "recPower": 1520,
+      "enemies": [
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 13
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 13
+        }
+      ],
+      "coinsReward": 52,
+      "goldReward": 1050,
+      "expReward": 135,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 2,
+      "title": "Floor 2: The Skybound Stair",
+      "type": "normal",
+      "recPower": 1940,
+      "enemies": [
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 15
+        },
+        {
+          "id": "orc_bonecrusher",
+          "count": 2,
+          "level": 15
+        }
+      ],
+      "coinsReward": 64,
+      "goldReward": 1300,
+      "expReward": 170,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 3,
+      "title": "Floor 3: Vault of the Ancients",
+      "type": "relic",
+      "recPower": 2360,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 16
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 16
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 16
+        }
+      ],
+      "coinsReward": 76,
+      "goldReward": 1550,
+      "expReward": 205,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 4,
+      "title": "Floor 4: The Skybound Stair",
+      "type": "normal",
+      "recPower": 2780,
+      "enemies": [
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 18
+        },
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 18
+        }
+      ],
+      "coinsReward": 88,
+      "goldReward": 1800,
+      "expReward": 240,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 5,
+      "title": "Floor 5: Boss Trial Chamber",
+      "type": "boss",
+      "recPower": 3200,
+      "enemies": [
+        {
+          "id": "gorgaroth_boss",
+          "count": 1,
+          "level": 21
+        },
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 19
+        },
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 19
+        }
+      ],
+      "coinsReward": 100,
+      "goldReward": 2050,
+      "expReward": 275,
+      "firstClear": "100 💎 + Relic Chest"
+    },
+    {
+      "floorNumber": 6,
+      "title": "Floor 6: Vault of the Ancients",
+      "type": "relic",
+      "recPower": 3620,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 21
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 21
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 21
+        }
+      ],
+      "coinsReward": 112,
+      "goldReward": 2300,
+      "expReward": 310,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 7,
+      "title": "Floor 7: The Skybound Stair",
+      "type": "normal",
+      "recPower": 4040,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 2,
+          "level": 22
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 22
+        }
+      ],
+      "coinsReward": 124,
+      "goldReward": 2550,
+      "expReward": 345,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 8,
+      "title": "Floor 8: The Skybound Stair",
+      "type": "normal",
+      "recPower": 4460,
+      "enemies": [
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 24
+        },
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 24
+        }
+      ],
+      "coinsReward": 136,
+      "goldReward": 2800,
+      "expReward": 380,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 9,
+      "title": "Floor 9: Vault of the Ancients",
+      "type": "relic",
+      "recPower": 4880,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 25
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 25
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 25
+        }
+      ],
+      "coinsReward": 148,
+      "goldReward": 3050,
+      "expReward": 415,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 10,
+      "title": "Floor 10: Boss Trial Chamber",
+      "type": "boss",
+      "recPower": 5300,
+      "enemies": [
+        {
+          "id": "gorgaroth_boss",
+          "count": 1,
+          "level": 29
+        },
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 27
+        },
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 27
+        }
+      ],
+      "coinsReward": 160,
+      "goldReward": 3300,
+      "expReward": 450,
+      "firstClear": "100 💎 + Relic Chest"
+    },
+    {
+      "floorNumber": 11,
+      "title": "Floor 11: The Skybound Stair",
+      "type": "normal",
+      "recPower": 5720,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 2,
+          "level": 28
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 28
+        }
+      ],
+      "coinsReward": 172,
+      "goldReward": 3550,
+      "expReward": 485,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 12,
+      "title": "Floor 12: Vault of the Ancients",
+      "type": "relic",
+      "recPower": 6140,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 30
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 30
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 30
+        }
+      ],
+      "coinsReward": 184,
+      "goldReward": 3800,
+      "expReward": 520,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 13,
+      "title": "Floor 13: The Skybound Stair",
+      "type": "normal",
+      "recPower": 6560,
+      "enemies": [
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 31
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 31
+        }
+      ],
+      "coinsReward": 196,
+      "goldReward": 4050,
+      "expReward": 555,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 14,
+      "title": "Floor 14: The Skybound Stair",
+      "type": "normal",
+      "recPower": 6980,
+      "enemies": [
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 33
+        },
+        {
+          "id": "orc_bonecrusher",
+          "count": 2,
+          "level": 33
+        }
+      ],
+      "coinsReward": 208,
+      "goldReward": 4300,
+      "expReward": 590,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 15,
+      "title": "Floor 15: Boss Trial Chamber",
+      "type": "boss",
+      "recPower": 7400,
+      "enemies": [
+        {
+          "id": "gorgaroth_boss",
+          "count": 1,
+          "level": 36
+        },
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 34
+        },
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 34
+        }
+      ],
+      "coinsReward": 220,
+      "goldReward": 4550,
+      "expReward": 625,
+      "firstClear": "100 💎 + Relic Chest"
+    },
+    {
+      "floorNumber": 16,
+      "title": "Floor 16: The Skybound Stair",
+      "type": "normal",
+      "recPower": 7820,
+      "enemies": [
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 36
+        },
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 36
+        }
+      ],
+      "coinsReward": 232,
+      "goldReward": 4800,
+      "expReward": 660,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 17,
+      "title": "Floor 17: The Skybound Stair",
+      "type": "normal",
+      "recPower": 8240,
+      "enemies": [
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 37
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 37
+        }
+      ],
+      "coinsReward": 244,
+      "goldReward": 5050,
+      "expReward": 695,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 18,
+      "title": "Floor 18: Vault of the Ancients",
+      "type": "relic",
+      "recPower": 8660,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 39
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 39
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 39
+        }
+      ],
+      "coinsReward": 256,
+      "goldReward": 5300,
+      "expReward": 730,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 19,
+      "title": "Floor 19: The Skybound Stair",
+      "type": "normal",
+      "recPower": 9080,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 2,
+          "level": 40
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 40
+        }
+      ],
+      "coinsReward": 268,
+      "goldReward": 5550,
+      "expReward": 765,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 20,
+      "title": "Floor 20: Boss Trial Chamber",
+      "type": "boss",
+      "recPower": 9500,
+      "enemies": [
+        {
+          "id": "gorgaroth_boss",
+          "count": 1,
+          "level": 44
+        },
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 42
+        },
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 42
+        }
+      ],
+      "coinsReward": 280,
+      "goldReward": 5800,
+      "expReward": 800,
+      "firstClear": "100 💎 + Relic Chest"
+    },
+    {
+      "floorNumber": 21,
+      "title": "Floor 21: Vault of the Ancients",
+      "type": "relic",
+      "recPower": 9920,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 43
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 43
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 43
+        }
+      ],
+      "coinsReward": 292,
+      "goldReward": 6050,
+      "expReward": 835,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 22,
+      "title": "Floor 22: The Skybound Stair",
+      "type": "normal",
+      "recPower": 10340,
+      "enemies": [
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 45
+        },
+        {
+          "id": "orc_bonecrusher",
+          "count": 2,
+          "level": 45
+        }
+      ],
+      "coinsReward": 304,
+      "goldReward": 6300,
+      "expReward": 870,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 23,
+      "title": "Floor 23: The Skybound Stair",
+      "type": "normal",
+      "recPower": 10760,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 2,
+          "level": 46
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 46
+        }
+      ],
+      "coinsReward": 316,
+      "goldReward": 6550,
+      "expReward": 905,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 24,
+      "title": "Floor 24: Vault of the Ancients",
+      "type": "relic",
+      "recPower": 11180,
+      "enemies": [
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 48
+        },
+        {
+          "id": "venom_arachnid",
+          "count": 2,
+          "level": 48
+        },
+        {
+          "id": "goblin_slicer",
+          "count": 2,
+          "level": 48
+        }
+      ],
+      "coinsReward": 328,
+      "goldReward": 6800,
+      "expReward": 940,
+      "firstClear": "50 💎"
+    },
+    {
+      "floorNumber": 25,
+      "title": "Floor 25: Boss Trial Chamber",
+      "type": "boss",
+      "recPower": 11600,
+      "enemies": [
+        {
+          "id": "gorgaroth_boss",
+          "count": 1,
+          "level": 51
+        },
+        {
+          "id": "orc_bonecrusher",
+          "count": 1,
+          "level": 49
+        },
+        {
+          "id": "goblin_shaman",
+          "count": 2,
+          "level": 49
+        }
+      ],
+      "coinsReward": 340,
+      "goldReward": 7050,
+      "expReward": 975,
+      "firstClear": "100 💎 + Relic Chest"
+    }
+  ]
+}

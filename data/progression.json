@@ -1,0 +1,67 @@
+{
+  "inventory": {
+    "gold": 142500,
+    "gems": 3450,
+    "energy": 120,
+    "maxEnergy": 120,
+    "expPotions": {
+      "minor": { "id": "minor", "name": "Minor EXP Potion", "exp": 50, "count": 35, "icon": "🧪" },
+      "normal": { "id": "normal", "name": "Normal EXP Potion", "exp": 250, "count": 18, "icon": "🍶" },
+      "super": { "id": "super", "name": "Super EXP Potion", "exp": 1000, "count": 6, "icon": "🍷" }
+    },
+    "gearInventory": {
+      "tank_helm": 2,
+      "tank_chest": 1,
+      "tank_gloves": 3,
+      "tank_ring": 2,
+      "tank_shield": 2,
+      "tank_boots": 1,
+
+      "brawler_axe": 2,
+      "brawler_belt": 3,
+      "brawler_spikes": 1,
+      "brawler_skull": 2,
+      "brawler_boots": 2,
+      "brawler_talisman": 1,
+
+      "mage_staff": 2,
+      "mage_robe": 2,
+      "mage_orb": 3,
+      "mage_amulet": 1,
+      "mage_circlet": 2,
+      "mage_sandals": 2,
+
+      "ranger_bow": 3,
+      "ranger_quiver": 2,
+      "ranger_cloak": 2,
+      "ranger_boots": 3,
+      "ranger_bracers": 1,
+      "ranger_ring": 2,
+
+      "support_scepter": 2,
+      "support_crown": 2,
+      "support_vestments": 2,
+      "support_chalice": 3,
+      "support_tome": 1,
+      "support_ring": 2
+    }
+  },
+  "starRequirements": {
+    "1": 10,
+    "2": 20,
+    "3": 50,
+    "4": 100,
+    "5": 150,
+    "6": 0
+  },
+  "rankTiers": [
+    "Grey",
+    "Green",
+    "Green+1",
+    "Blue",
+    "Blue+1",
+    "Violet",
+    "Violet+1",
+    "Orange"
+  ]
+}
